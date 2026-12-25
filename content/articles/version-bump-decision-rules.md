@@ -4,7 +4,7 @@ Slug: version-bump-decision-rules
 Ecosystem: Cross
 Tags: version-bump, semantic-versioning, release-automation, change-classification
 Tool_Status: research
-Summary: Stub article on rules tools use to choose the next version.
+Summary: The rules that tools use to choose the next version number.
 
 ## Overview
 

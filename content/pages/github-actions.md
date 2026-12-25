@@ -1,7 +1,9 @@
-Title: GitHub Actions for Changelogs and Release Notes
+Title: GitHub Actions
+Seo_Title: GitHub Actions for changelogs and release notes
 Date: 2026-07-01
 Slug: github-actions
 sortorder: 8
+Dek: 33 actions, grouped by what they do.
 Summary: 33 GitHub Actions for changelogs and release notes, grouped by what they do: changelog editing, note generation, Conventional Commits and full releases.
 
 ## About This Page

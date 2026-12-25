@@ -19,8 +19,8 @@ Today it should be treated as a non-option, not merely a legacy one: as shown in
 
 A reproducible hands-on experiment for this tool lives in [`examples/dotnet/gitreleasenotes/`](https://github.com/matthewdeanmartin/the_changelog_ecosystem/tree/main/examples/dotnet/gitreleasenotes).
 
-<div style="background:#fff8c4;border:1px solid #e0c000;padding:1em;border-radius:4px;margin:1em 0;">
-<strong>⚠️ Heads-up:</strong> In our hands-on testing (see the linked experiment), GitReleaseNotes 0.7.1 could not be installed at all on a current .NET SDK, so it could not be driven through any part of the release life cycle. The NuGet package is missing the <code>DotnetToolSettings.xml</code> manifest that <code>dotnet tool install</code> has required since .NET Core 2.1, so the install fails before the tool is ever on PATH. It is clearly unmaintained (no release in roughly 8–10 years). It is not unusable in principle — but you would need to fork it, repackage it for the modern global-tool format (or run the old binary under .NET Framework/Mono), and most likely modernize it yourself. See the hands-on findings below.
+<div class="notice">
+<strong>Heads-up:</strong> In our hands-on testing (see the linked experiment), GitReleaseNotes 0.7.1 could not be installed at all on a current .NET SDK, so it could not be driven through any part of the release life cycle. The NuGet package is missing the <code>DotnetToolSettings.xml</code> manifest that <code>dotnet tool install</code> has required since .NET Core 2.1, so the install fails before the tool is ever on PATH. It is clearly unmaintained (no release in roughly 8–10 years). It is not unusable in principle — but you would need to fork it, repackage it for the modern global-tool format (or run the old binary under .NET Framework/Mono), and most likely modernize it yourself. See the hands-on findings below.
 </div>
 
 ## Installation

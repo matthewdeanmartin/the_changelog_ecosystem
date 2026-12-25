@@ -4,7 +4,7 @@ Slug: git-trailers-release-metadata
 Ecosystem: Cross
 Tags: git-trailers, commit-schema, release-notes, ci-cd
 Tool_Status: research
-Summary: Stub article on using Git trailers to carry release-note and changelog metadata.
+Summary: Using Git trailers to carry release notes and changelog metadata inside commits.
 
 ## Overview
 

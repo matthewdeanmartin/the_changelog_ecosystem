@@ -1,6 +1,8 @@
 {% extends "base.html" %}
-
-{% block title %}{{ (article.seo_title or (article.title ~ (" review" if article.tool_url else ""))) | e }} - {{ SITENAME | e }}{% endblock %}
+{% import "_parts.html" as parts with context %}
+{% set meta_title = article.seo_title or (article.title ~ (" review" if article.tool_url else "")) %}
+{% set meta_description = article.seo_description or article.summary %}
+{% set meta_path = article.url %}
 
 {% block structured_data %}
 {%- if SITEURL %}
@@ -8,47 +10,80 @@
 {%- set page_url = SITEURL ~ "/" ~ article.url %}
 {%- set site_org = {"@type": "Organization", "name": AUTHOR, "url": SITEURL ~ "/about/"} %}
 {%- set ld = {"@context": "https://schema.org", "@graph": [
-    {"@type": "Article", "headline": (article.seo_title or article.title) | striptags, "description": article.summary | striptags, "datePublished": article.date.isoformat(), "dateModified": (article.modified or article.date).isoformat(), "mainEntityOfPage": page_url, "author": site_org, "publisher": site_org},
+    {"@type": "Article", "headline": (article.seo_title or article.title) | striptags, "description": article.summary | striptags, "image": SITEURL ~ "/preview.png", "datePublished": article.date.isoformat(), "dateModified": (article.modified or article.date).isoformat(), "mainEntityOfPage": page_url, "author": site_org, "publisher": site_org},
     {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITEURL ~ "/"},
-        {"@type": "ListItem", "position": 2, "name": "All Tools", "item": SITEURL ~ "/tools/"},
+        {"@type": "ListItem", "position": 2, "name": "Tools", "item": SITEURL ~ "/tools/"},
         {"@type": "ListItem", "position": 3, "name": article.title | striptags}
     ]}
 ]} %}
-    <script type="application/ld+json">{{ ld | tojson }}</script>
+<script type="application/ld+json">{{ ld | tojson }}</script>
 {%- endif %}
 {% endblock %}
 
 {% block content %}
-<nav class="breadcrumbs" aria-label="Breadcrumb">
-    <a href="{{ SITEURL }}/">Home</a> / <a href="{{ SITEURL }}/tools/">All Tools</a> / <span aria-current="page">{{ article.title | e }}</span>
-</nav>
-<article class="review">
-    <div class="review-header">
-        <div class="review-header__meta">
-            <span class="ecosystem-badge ecosystem-badge--{{ article.ecosystem | lower | replace('#', 'sharp') | replace('.', 'dot') | replace('/', '-') }}">{{ article.ecosystem | e }}</span>
-            <span class="article-date">Published <time datetime="{{ article.date.strftime('%Y-%m-%d') }}">{{ article.date.strftime('%Y-%m-%d') }}</time></span>
-            {% if article.modified %}
-            <span class="article-date">Updated <time datetime="{{ article.modified.strftime('%Y-%m-%d') }}">{{ article.modified.strftime('%Y-%m-%d') }}</time></span>
+{% set tool = TOOLS.get(article.slug) %}
+{% set contents = article.content | headings %}
+<article class="h-entry">
+    <header class="masthead">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{{ SITEURL }}/">Home</a> / <a href="{{ SITEURL }}/tools/">Tools</a> / <span aria-current="page">{{ article.title | e }}</span></nav>
+        <h1 class="p-name{% if article.title | length > 28 %} long{% endif %}">{{ article.title | e }}</h1>
+        <p class="dek p-summary">{{ article.summary | striptags | e }}</p>
+        <p class="byline">
+            <a class="p-author h-card" href="{{ SITEURL }}/about/">Matthew Martin</a> ·
+            <time class="dt-published" datetime="{{ article.date.strftime('%Y-%m-%d') }}">{{ article.date.strftime('%Y-%m-%d') }}</time>
+            {% if article.modified %}· updated <time class="dt-updated" datetime="{{ article.modified.strftime('%Y-%m-%d') }}">{{ article.modified.strftime('%Y-%m-%d') }}</time>{% endif %}
+            {% if SITEURL %}<data class="u-url u-uid" value="{{ SITEURL }}/{{ article.url }}"></data>{% endif %}
+        </p>
+    </header>
+    <div class="columns">
+        <aside class="facts" aria-label="Summary">
+            {% if tool %}
+            <dl>
+                <div><dt>Verdict</dt><dd>{{ parts.verdict(tool.verdict) }}</dd></div>
+                {% if article.tool_version %}<div><dt>Reviewed</dt><dd>{{ article.tool_version | e }}</dd></div>{% endif %}
+                {% if tool.latest_version and tool.latest_version != article.tool_version %}<div><dt>Latest</dt><dd>{{ tool.latest_version | e }}</dd></div>{% endif %}
+                {% if tool.last_release_date and tool.last_release_date > "2000" %}<div><dt>Released</dt><dd>{{ tool.last_release_date }}</dd></div>{% endif %}
+                {% if tool.stars is not none and tool.stars is defined %}<div><dt>Stars</dt><dd>{{ "{:,}".format(tool.stars) }}</dd></div>{% endif %}
+                {% if article.tool_url %}<div><dt>Links</dt><dd><a class="u-review-of" href="{{ article.tool_url }}">Website</a>{% if tool.repo and tool.repo != article.tool_url %}, <a href="{{ tool.repo }}">source</a>{% endif %}</dd></div>{% endif %}
+            </dl>
             {% endif %}
-            {% if article.tool_version %}
-            <span class="tool-version">Reviewed: v{{ article.tool_version }}</span>
+            {% if contents | length > 2 %}
+            <nav class="contents" aria-label="On this page">
+                <h2>On this page</h2>
+                <ul>
+                    {% for id, text in contents %}
+                    <li><a href="#{{ id }}">{{ text }}</a></li>
+                    {% endfor %}
+                </ul>
+            </nav>
             {% endif %}
+        </aside>
+        <div class="prose e-content">
+            {% if article.tool_status == 'archived' or (tool and tool.archived) %}
+            <p class="notice"><strong>Archived.</strong> This project is no longer maintained.</p>
+            {% endif %}
+            {{ article.content }}
         </div>
-        <h1>{{ article.title | e }}</h1>
-        {% if article.tool_url %}
-        <p class="tool-link"><a href="{{ article.tool_url }}" rel="noopener noreferrer" target="_blank">{{ article.tool_url }}</a></p>
+    </div>
+    <footer class="after">
+        {% for slug, label, members in GUIDES if article.slug in members %}
+        {% if loop.first %}
+        <section>
+            <h2 class="rule">More on {{ label | lower }}</h2>
+            <ul class="inline-list">
+                {% for other in articles | sort(attribute="title") if other.slug in members and other.slug != article.slug %}
+                <li><a href="{{ SITEURL }}/{{ other.url }}">{{ other.title | e }}</a></li>
+                {% endfor %}
+                <li><a href="{{ SITEURL }}/{{ slug }}/">Guide: {{ label }}</a></li>
+            </ul>
+        </section>
         {% endif %}
-    </div>
-
-    {% if article.tool_status == 'archived' %}
-    <div class="status-banner status-banner--archived">
-        This project appears to be archived / no longer maintained.
-    </div>
-    {% endif %}
-
-    <div class="entry-content">
-        {{ article.content }}
-    </div>
+        {% endfor %}
+        {% if article.tags %}
+        <p class="tags">{% for tag in article.tags | sort %}<a class="p-category" rel="tag" href="{{ SITEURL }}/{{ tag.url }}">{{ tag | e }}</a>{% endfor %}</p>
+        {% endif %}
+        {{ parts.edit_links(article.relative_source_path | replace("\\", "/")) }}
+    </footer>
 </article>
 {% endblock %}

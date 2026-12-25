@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% set meta_title = "Page not found" %}
+{% set meta_description = "This page does not exist. Browse the changelog tool reviews instead." %}
+{% set meta_path = none %}
+{% set noindex = true %}
+{% block content %}
+<header class="masthead"><h1>Not found</h1><p class="dek">This page does not exist, or it has moved.</p></header>
+<p class="centered"><a href="{{ SITEURL }}/tools/">Browse all tools</a> or <a href="{{ SITEURL }}/">go to the front page</a>.</p>
+{% endblock %}

@@ -4,7 +4,7 @@ Slug: release-pages-and-registry-surfaces
 Ecosystem: Cross
 Tags: release-pages, package-registries, github, gitlab, gitea, forgejo
 Tool_Status: research
-Summary: Stub article surveying places where changelog and release-note text is published.
+Summary: The places where changelogs and release notes are published, from GitHub to package registries.
 
 ## Overview
 

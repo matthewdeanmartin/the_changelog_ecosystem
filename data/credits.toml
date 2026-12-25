@@ -1,0 +1,48 @@
+# Public data for /ai/ and humans.txt.
+# Only what the repository can show. Where the model was not recorded, say so.
+
+[[humans]]
+name = "Matthew Martin"
+url = "https://github.com/matthewdeanmartin"
+role = "Concept, tool selection, data pipeline, quality checks, editing and publication"
+since = 2026-05-31
+
+[[sessions]]
+date = 2026-05-31
+tool = "Sonnet, Codex and others"
+model = "Versions not recorded"
+line = "First drafts of most reviews and guides, and the early site code"
+source = "README"
+path = "blob/a25fd7e/README.md"
+
+[[sessions]]
+date = 2026-06-02
+tool = "Sonnet, Codex and others"
+model = "Versions not recorded"
+line = "Docker experiments, and reviews rewritten from their results"
+source = "Experiments"
+path = "tree/main/examples"
+
+[[sessions]]
+date = 2026-09-09
+tool = "Claude"
+model = "Claude Opus 5"
+line = "Dependency updates"
+source = "1407c80"
+path = "commit/1407c80"
+
+[[sessions]]
+date = 2026-10-12
+tool = "Claude"
+model = "Claude Opus 5.5"
+line = "Python 3.15 updates and code cleanup"
+source = "2c38230"
+path = "commit/2c38230"
+
+[[sessions]]
+date = 2026-12-25
+tool = "Claude Code"
+model = "Claude Opus 5.6"
+line = "Search metadata, refreshed tool data, 14 new reviews with experiments, two rewritten reviews, and this design"
+source = "Changelog"
+path = "blob/main/CHANGELOG.md"

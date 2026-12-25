@@ -1,0 +1,10 @@
+/* PEOPLE */
+{% for h in CREDITS.humans %}{{ h.name }} · {{ h.role }} · {{ h.url }}
+{% endfor %}
+/* MODELS AND TOOLS */
+{% for s in CREDITS.sessions %}{{ s.date }} · {{ s.model }} · {{ s.tool }} · {{ s.line }}
+{% endfor %}
+/* SITE */
+{{ SITEURL }}/ai/
+{{ SITEURL }}/colophon/
+{{ SITEURL }}/changelog/

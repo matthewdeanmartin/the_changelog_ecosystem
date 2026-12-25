@@ -79,7 +79,7 @@ The project is still 0.x and recommends pinning an exact version.
 
 - **It flags doubt.** Entries the model is unsure about are returned separately for a person to check.
 - **It follows your style** from `.github/release-notes-instructions.md`.
-- **It needs a Copilot licence** and a personal access token for a licensed user.
+- **It needs a Copilot license** and a personal access token for a licensed user.
 
 ## Which One?
 

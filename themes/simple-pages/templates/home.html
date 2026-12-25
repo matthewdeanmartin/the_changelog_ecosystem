@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% import "_parts.html" as parts with context %}
+{% set meta_title = page.seo_title or page.title %}
+{% set meta_description = page.summary %}
+{% set meta_path = page.url %}
+
+{% block structured_data %}
+{%- if SITEURL %}
+{%- set ld = {"@context": "https://schema.org", "@type": "WebSite", "name": SITENAME, "url": SITEURL ~ "/", "description": page.summary | striptags} %}
+<script type="application/ld+json">{{ ld | tojson }}</script>
+{%- endif %}
+{% endblock %}
+
+{% block content %}
+<header class="masthead masthead--home">
+    <h1>{{ page.title | e }}</h1>
+    <p class="dek">{{ SITESUBTITLE | e }}</p>
+    <p class="byline"><a href="{{ SITEURL }}/tools/">All {{ TOOL_COUNT }} tools</a><a href="{{ SITEURL }}/decision-helper/">Help me choose</a><a href="{{ SITEURL }}/decision-chart/">Compare by language</a></p>
+</header>
+<div class="prose prose--home">
+{{ page.content }}
+</div>
+<section class="h-feed">
+    <h2 class="rule p-name">Latest reviews</h2>
+    <ol class="ledger">
+        {% for article in (articles | latest_first)[:8] %}
+        {{ parts.entry(article) }}
+        {% endfor %}
+    </ol>
+</section>
+<section>
+    <h2 class="rule">By language</h2>
+    <ul class="index">
+        {% for key, label in LANGUAGES %}
+        {% set count = TOOLS.values() | selectattr("ecosystem", "equalto", key) | list | length %}
+        <li><a href="{{ SITEURL }}/{{ key }}/">{{ label }}</a> <span>{{ count }}</span></li>
+        {% endfor %}
+        <li><a href="{{ SITEURL }}/github-actions/">GitHub Actions</a></li>
+    </ul>
+</section>
+<section>
+    <h2 class="rule">Guides</h2>
+    <ul class="index">
+        {% for slug, label, members in GUIDES %}
+        <li><a href="{{ SITEURL }}/{{ slug }}/">{{ label }}</a> <span>{{ members | length }}</span></li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}

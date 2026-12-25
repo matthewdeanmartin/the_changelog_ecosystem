@@ -24,6 +24,9 @@
 - `data/top_prio_tools.toml` (curated tool list)
 - `content/pages/home.md`, `content/pages/about.md`
 - `themes/` (templates and CSS)
+- `data/gha_actions.toml` (GitHub Actions catalog)
+- `CHANGELOG.md` (rendered at `/changelog/`; add an entry for changes readers would notice)
+- `data/credits.toml` (rendered at `/ai/` and `humans.txt`)
 
 ## Key scripts
 

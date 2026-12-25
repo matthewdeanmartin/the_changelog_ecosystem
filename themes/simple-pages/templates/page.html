@@ -1,21 +1,21 @@
 {% extends "base.html" %}
-
-{% block title %}{{ (page.seo_title or page.title) | e }} - {{ SITENAME | e }}{% endblock %}
-
-{% block structured_data %}
-{%- if SITEURL and page.slug == "home" %}
-{%- set ld = {"@context": "https://schema.org", "@type": "WebSite", "name": SITENAME, "url": SITEURL ~ "/", "description": page.summary | striptags} %}
-    <script type="application/ld+json">{{ ld | tojson }}</script>
-{%- endif %}
-{% endblock %}
+{% import "_parts.html" as parts with context %}
+{% set meta_title = page.seo_title or page.title %}
+{% set meta_description = page.seo_description or page.summary %}
+{% set meta_path = page.url %}
 
 {% block content %}
-<article class="page">
-    <div class="page-heading">
-        <h1>{{ page.title | e }}</h1>
-    </div>
-    <div class="entry-content">
+<article class="page{% if page.wide %} page--wide{% endif %}">
+    <header class="masthead">
+        <h1{% if page.title | length > 28 %} class="long"{% endif %}>{{ page.title | e }}</h1>
+        {% block dek %}{% if page.summary %}<p class="dek">{{ (page.dek or page.summary) | striptags | e }}</p>{% endif %}{% endblock %}
+    </header>
+    <div class="prose">
         {{ page.content }}
+        {% block extra %}{% endblock %}
     </div>
+    {% if page.slug not in ("tools", "github-actions") and page.slug not in LANGUAGES | map("first") | list %}
+    <footer class="after">{{ parts.edit_links(page.relative_source_path | replace("\\", "/")) }}</footer>
+    {% endif %}
 </article>
 {% endblock %}

@@ -4,7 +4,7 @@ Slug: git-tag-schemas-for-releases
 Ecosystem: Cross
 Tags: git-tags, versioning, release-notes, validation
 Tool_Status: research
-Summary: Stub article comparing Git tag naming conventions used by changelog and release tools.
+Summary: The Git tag names that changelog and release tools expect, compared.
 
 ## Overview
 

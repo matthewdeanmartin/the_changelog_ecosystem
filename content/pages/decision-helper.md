@@ -1,10 +1,12 @@
-Title: Decision Helper
+Title: Help me choose
+Seo_Title: Changelog tool decision helper
 Date: 2026-06-02
 Slug: decision-helper
 sortorder: 5
-Summary: An interactive tool to help you find the best changelog manager for your project.
+Dek: Three questions, then a short list.
+Summary: Answer three questions to find the best changelog and release tool for your language and workflow.
 
-Answer a few questions to find the most suitable tool for your workflow.
+<noscript>This page needs JavaScript. The <a href="../decision-chart/">comparison by language</a> covers the same ground.</noscript>
 
 <div id="decision-helper-app" class="helper-app">
     <div id="question-container">

@@ -13,8 +13,8 @@ Summary: Human-invoked release command with dry-run previews and a plugin system
 
 A reproducible hands-on experiment for this tool lives in [`examples/node/release-it/`](https://github.com/matthewdeanmartin/the_changelog_ecosystem/tree/main/examples/node/release-it).
 
-<div style="background:#fff8c4;border:1px solid #e0c000;padding:1em;border-radius:4px;margin:1em 0;">
-<strong>⚠️ Heads-up:</strong> In our hands-on testing (see the linked experiment), release-it would not run until we disabled an upstream-branch check that fires even when push is disabled, and — more seriously — the conventional-changelog (angular preset) plugin silently mis-classified a <code>feat!:</code> breaking-change commit as a <em>patch</em> bump (1.1.0 → 1.1.1) instead of a major, writing an empty changelog entry. The tool is far from unusable, but projects relying on automated semver correctness or the <code>!</code> breaking-change shorthand should use <code>BREAKING CHANGE:</code> footer trailers or verify each bump. See the hands-on findings below.
+<div class="notice">
+<strong>Heads-up:</strong> In our hands-on testing (see the linked experiment), release-it would not run until we disabled an upstream-branch check that fires even when push is disabled, and — more seriously — the conventional-changelog (angular preset) plugin silently mis-classified a <code>feat!:</code> breaking-change commit as a <em>patch</em> bump (1.1.0 → 1.1.1) instead of a major, writing an empty changelog entry. The tool is far from unusable, but projects relying on automated semver correctness or the <code>!</code> breaking-change shorthand should use <code>BREAKING CHANGE:</code> footer trailers or verify each bump. See the hands-on findings below.
 </div>
 
 ## Overview

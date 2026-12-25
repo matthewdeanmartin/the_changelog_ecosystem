@@ -19,8 +19,8 @@ It is useful when GitHub milestones are already the organizing unit for a releas
 
 A reproducible hands-on experiment for this tool lives in [`examples/dotnet/gitreleasemanager/`](https://github.com/matthewdeanmartin/the_changelog_ecosystem/tree/main/examples/dotnet/gitreleasemanager).
 
-<div style="background:#fff8c4;border:1px solid #e0c000;padding:1em;border-radius:4px;margin:1em 0;">
-<strong>⚠️ Heads-up:</strong> In our hands-on testing (see the linked experiment), GitReleaseManager could not be driven through any meaningful step of the release life cycle offline. Every operational subcommand (<code>create</code>, <code>publish</code>, <code>close</code>, <code>export</code>) hard-requires <code>--token</code>, <code>--owner</code>, and <code>--repository</code> and fails at argument validation before any work happens. There is no local-changelog mode and no offline path — even <code>export</code> pulls from the GitHub Releases API rather than local git history. The tool is not broken or unmaintained; it is simply <strong>CI-only by design</strong> and useless without a live GitHub connection. (Separately, note the NuGet package-ID gotcha below.) See the hands-on findings.
+<div class="notice">
+<strong>Heads-up:</strong> In our hands-on testing (see the linked experiment), GitReleaseManager could not be driven through any meaningful step of the release life cycle offline. Every operational subcommand (<code>create</code>, <code>publish</code>, <code>close</code>, <code>export</code>) hard-requires <code>--token</code>, <code>--owner</code>, and <code>--repository</code> and fails at argument validation before any work happens. There is no local-changelog mode and no offline path — even <code>export</code> pulls from the GitHub Releases API rather than local git history. The tool is not broken or unmaintained; it is simply <strong>CI-only by design</strong> and useless without a live GitHub connection. (Separately, note the NuGet package-ID gotcha below.) See the hands-on findings.
 </div>
 
 ## Installation

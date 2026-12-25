@@ -1,0 +1,9 @@
+{% extends "page.html" %}
+{% block extra %}
+{% for release in CHANGELOG %}
+<section class="release h-entry" id="v{{ release.name | replace(".", "-") }}">
+    <h2><a class="p-name u-url" href="#v{{ release.name | replace(".", "-") }}">{{ release.name }}</a>{% if release.date %} <time class="dt-published" datetime="{{ release.date }}">{{ release.date }}</time>{% endif %}</h2>
+    <div class="e-content">{{ release.html }}</div>
+</section>
+{% endfor %}
+{% endblock %}

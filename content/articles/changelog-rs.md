@@ -19,8 +19,8 @@ In 2026, it is best treated as historical context rather than a current recommen
 
 A reproducible hands-on experiment for this tool lives in [`examples/rust/changelog-rs/`](https://github.com/matthewdeanmartin/the_changelog_ecosystem/tree/main/examples/rust/changelog-rs).
 
-<div style="background:#fff8c4;border:1px solid #e0c000;padding:1em;border-radius:4px;margin:1em 0;">
-<strong>⚠️ Heads-up:</strong> In our hands-on testing (see the linked experiment), the <code>changelog</code> crate could not be installed at all. <code>cargo install changelog 0.3.4</code> failed during compilation because its transitive dependency chain (<code>git2 → libgit2-sys → openssl-sys</code>) needs system OpenSSL headers (<code>libssl-dev</code>) and <code>pkg-config</code>, which are absent from standard slim images. The crate has had no release since March 2020 and ships no pre-built binaries. It appears unmaintained / does not currently install out of the box. It is not unusable — you could add <code>libssl-dev</code>/<code>pkg-config</code> to your environment, or fork the crate and modernize its dependencies — but for most teams git-cliff is the practical replacement. See the hands-on findings below.
+<div class="notice">
+<strong>Heads-up:</strong> In our hands-on testing (see the linked experiment), the <code>changelog</code> crate could not be installed at all. <code>cargo install changelog 0.3.4</code> failed during compilation because its transitive dependency chain (<code>git2 → libgit2-sys → openssl-sys</code>) needs system OpenSSL headers (<code>libssl-dev</code>) and <code>pkg-config</code>, which are absent from standard slim images. The crate has had no release since March 2020 and ships no pre-built binaries. It appears unmaintained / does not currently install out of the box. It is not unusable — you could add <code>libssl-dev</code>/<code>pkg-config</code> to your environment, or fork the crate and modernize its dependencies — but for most teams git-cliff is the practical replacement. See the hands-on findings below.
 </div>
 
 ## Installation

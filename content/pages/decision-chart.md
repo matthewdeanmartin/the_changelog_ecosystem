@@ -1,64 +1,34 @@
-Title: Decision Chart
+Title: Compare by language
+Seo_Title: Which changelog tool? Compared by language and workflow
 Date: 2026-06-02
+Modified: 2026-12-25
 Slug: decision-chart
 sortorder: 4
-Summary: A visual guide to choosing the right changelog and release management tool.
+Wide: true
+Dek: Pick your language, then how you want to write your notes.
+Summary: Find a changelog tool by language and workflow: generated from commits, collected from small note files, or written by hand.
 
-This diagram helps you navigate the ecosystem based on your workflow preferences and technical constraints.
+| Language | From commit messages | From a file per change | Written by hand |
+|---|---|---|---|
+| **Python** | [Commitizen]({filename}../articles/commitizen.md), [python-semantic-release]({filename}../articles/python-semantic-release.md) | [towncrier]({filename}../articles/towncrier.md), [scriv]({filename}../articles/scriv.md), [reno]({filename}../articles/reno.md) | [keepachangelog-manager-fork]({filename}../articles/keepachangelog-manager.md), [python-kacl]({filename}../articles/python-kacl.md) |
+| **JavaScript** | [semantic-release]({filename}../articles/semantic-release.md), [release-it]({filename}../articles/release-it.md), [commit-and-tag-version]({filename}../articles/commit-and-tag-version.md), [changelogen]({filename}../articles/changelogen.md) | [Changesets]({filename}../articles/changesets.md), [Bumpy]({filename}../articles/bumpy.md) | — |
+| **Rust** | [git-cliff]({filename}../articles/git-cliff.md), [release-plz]({filename}../articles/release-plz.md), [cocogitto]({filename}../articles/cocogitto.md) | [Sampo]({filename}../articles/sampo.md), [Knope]({filename}../articles/knope.md) | — |
+| **Go** | [GoReleaser]({filename}../articles/goreleaser.md) | [Changie]({filename}../articles/changie.md) | — |
+| **Java** | [JReleaser]({filename}../articles/jreleaser.md), [git-changelog-maven-plugin]({filename}../articles/git-changelog-maven-plugin.md) | [logchange]({filename}../articles/logchange.md) | [org.jetbrains.changelog]({filename}../articles/org-jetbrains-changelog.md), [Spotless Changelog]({filename}../articles/com-diffplug-spotless-changelog.md) |
+| **.NET** | [versionize]({filename}../articles/versionize.md), [dotnet-releaser]({filename}../articles/dotnet-releaser.md) | — | — |
+| **PHP** | [php-conventional-changelog]({filename}../articles/php-conventional-changelog.md) | [Sampo]({filename}../articles/sampo.md) | — |
+| **Any language** | [git-cliff]({filename}../articles/git-cliff.md), [release-please]({filename}../articles/release-please.md), [cocogitto]({filename}../articles/cocogitto.md) | [Changie]({filename}../articles/changie.md), [Knope]({filename}../articles/knope.md) | [keepachangelog-manager-fork]({filename}../articles/keepachangelog-manager.md) |
 
-<div class="mermaid">
-graph TD
-    Start[Choose a Changelog Strategy] --> Commits[Commit-based]
-    Start --> Fragments[Fragment-based]
+## Which column is yours?
 
-    Commits --> Conv{Conventional<br/>Commits?}
-    Conv -->|Yes| ConvTools[Conv. Commit Tools]
-    Conv -->|No| GenericCommits[Generic Commit Tools]
-    
-    Fragments --> FragEcosystem{Ecosystem?}
-    FragEcosystem -->|Python| PyFrag[Towncrier, Scriv, Reno]
-    FragEcosystem -->|Node| NodeFrag[Changesets]
-    FragEcosystem -->|Go/Cross| GoFrag[Changie, Knope, Sampo]
+**From commit messages.** The least work per change. It only reads well if everyone writes careful commits, usually in the [Conventional Commits]({filename}../articles/conventional-commits-trailers-release-notes.md) style.
 
-    ConvTools --> ConvEcosystem{Ecosystem?}
-    ConvEcosystem -->|Rust/Cross| RustConv[git-cliff, release-plz]
-    ConvEcosystem -->|Node| NodeConv[semantic-release, release-it]
-    ConvEcosystem -->|Python| PyConv[Commitizen, python-semantic-release]
-    ConvEcosystem -->|Java| JavaConv[JReleaser]
-    ConvEcosystem -->|PHP| PhpConv[php-conventional-changelog]
-    ConvEcosystem -->|Go| GoConv[goreleaser]
-    ConvEcosystem -->|.NET| DotNetConv[versionize, dotnet-releaser]
+**From a file per change.** Each pull request adds a small note, and the tool combines them at release time. Notes are better and never conflict, but people have to remember to write them.
 
-    GenericCommits --> GenEcosystem{Ecosystem?}
-    GenEcosystem -->|Node/Cross| NodeGen[auto-changelog]
-    GenEcosystem -->|Ruby/Cross| RubyGen[github-changelog-generator]
+**Written by hand.** You edit `CHANGELOG.md` directly, and the tool checks it and handles the release. This suits small teams that care about wording.
 
-    %% Styles
-    classDef highlight fill:#f9f,stroke:#333,stroke-width:2px;
-    class Start highlight;
+## No strict commits?
 
-</div>
+Some tools work from ordinary history instead. [auto-changelog]({filename}../articles/auto-changelog.md) uses tags and commits, [github_changelog_generator]({filename}../articles/github-changelog-generator.md) uses issues and pull requests, and [Release Drafter]({filename}../articles/release-drafter.md) uses pull request labels.
 
-## Key Decision Points
-
-### 1. Commit-based vs. Fragment-based
-
-* **Commit-based**: Tools like `git-cliff` or `semantic-release` generate the changelog directly from your git history.
-  This is the most automated approach but requires disciplined commit messages.
-* **Fragment-based**: Tools like `Towncrier` or `Changesets` require developers to create small files (fragments) for
-  each change. These fragments are later merged into a single changelog. This prevents merge conflicts in monorepos and
-  allows for more manual curation.
-
-### 2. Conventional Commits
-
-Many modern tools require or strongly recommend the [Conventional Commits](https://www.conventionalcommits.org/)
-specification. If you are already using this format, tools like `git-cliff` provide excellent out-of-the-box results.
-
-### 3. Orchestration vs. Generation
-
-* **Generators**: Focus solely on creating the changelog file or release notes (e.g., `git-cliff`, `towncrier`).
-* **Orchestrators**: Handle the entire release lifecycle: bumping versions, creating git tags, publishing to
-  registries (npm, PyPI), and creating GitHub/GitLab releases (e.g., `semantic-release`, `release-it`, `goreleaser`).
-
-<script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
-<script>mermaid.initialize({startOnLoad:true});</script>
+Still not sure? Answer three questions in the [decision helper]({filename}decision-helper.md).

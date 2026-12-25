@@ -1,22 +1,15 @@
 {% extends "base.html" %}
-
-{% block title %}Tag: {{ tag | e }} — {{ SITENAME | e }}{% endblock %}
-
+{% import "_parts.html" as parts with context %}
+{% set meta_title = "Changelog tools and guides tagged " ~ tag %}
+{% set meta_description = "Changelog and release-management tools and guides tagged " ~ tag ~ "." %}
+{% set meta_path = tag.url %}
+{% set noindex = articles | count < 3 %}
 {% block content %}
-<div class="tag-listing">
-    <h1>Tag: {{ tag | e }}</h1>
-    <p><a href="{{ SITEURL }}/tags/">← All tags</a></p>
-
-    <ul class="review-list">
-        {% for article in articles | sort(attribute='title') %}
-        <li>
-            <a href="{{ SITEURL }}/{{ article.url }}">{{ article.title | e }}</a>
-            {% if article.ecosystem %}
-            <span class="ecosystem-badge ecosystem-badge--{{ article.ecosystem | lower | replace('#', 'sharp') | replace('.', 'dot') | replace('/', '-') }}">{{ article.ecosystem | e }}</span>
-            {% endif %}
-            {% if article.summary %}<br><span class="review-summary">{{ article.summary | striptags }}</span>{% endif %}
-        </li>
-        {% endfor %}
-    </ul>
-</div>
+<header class="masthead"><h1{% if tag.name | length > 28 %} class="long"{% endif %}>{{ tag | e }}</h1><p class="dek">{{ articles | count }} {{ "page" if articles | count == 1 else "pages" }} with this tag. <a href="{{ SITEURL }}/tags/">See all tags</a>.</p></header>
+<h2 class="visually-hidden">Pages</h2>
+<ol class="ledger ledger--undated">
+    {% for article in articles | sort(attribute="title") %}
+    {{ parts.entry(article, dated=false) }}
+    {% endfor %}
+</ol>
 {% endblock %}

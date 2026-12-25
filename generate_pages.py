@@ -34,16 +34,23 @@ ECOSYSTEM_LABELS = {
     "python": "Python",
     "rust": "Rust",
     "go": "Go",
-    "node": "npm",
+    "node": "JavaScript",
     "java": "Java",
     "ruby": "Ruby",
-    "dotnet": "NuGet",
+    "dotnet": ".NET",
     "php": "PHP",
     "cpp": "C++",
     "c": "C",
-    "cross": "Cross-ecosystem",
+    "cross": "Any language",
     "github-action": "GitHub Actions",
     "other": "Other",
+}
+
+# Wording for page titles and descriptions, where the package registry's name helps searchers.
+SEARCH_LABELS = {
+    "node": "JavaScript and npm",
+    "dotnet": ".NET and NuGet",
+    "cross": "any language",
 }
 
 ECOSYSTEM_SORTORDER = list(ECOSYSTEM_LABELS.keys())
@@ -74,26 +81,40 @@ DIST_URLS = {
 }
 
 
-def _dist_link(tool: dict) -> str:
-    dist = tool.get("distribution", "")
-    pkg_id = tool.get("package_id", tool.get("name", ""))
-    template = DIST_URLS.get(dist)
-    if template:
-        url = template.format(id=pkg_id)
-        return f'<a href="{url}" target="_blank" rel="noopener noreferrer">{dist}</a>'
-    return dist
+def _stars(tool: dict) -> str:
+    return f"{tool['stars']:,}" if tool.get("stars") is not None else "—"
 
 
-def _status(tool: dict) -> str:
-    if tool.get("archived"):
-        return "⚠️ archived"
-    return "✅ active"
+def _source_links(tool: dict) -> str:
+    """Links to the package page and the repository, without repeating a URL."""
+    links = []
+    template = DIST_URLS.get(tool.get("distribution", ""))
+    if template and tool.get("distribution") != "github":
+        url = template.format(id=tool.get("package_id", tool.get("name", "")))
+        links.append((url, tool["distribution"]))
+    if tool.get("repo"):
+        links.append((tool["repo"], "source"))
+    return ", ".join(
+        f'<a href="{html.escape(url, quote=True)}">{html.escape(text)}</a>'
+        for url, text in links
+    ) or "—"
 
 
-def _review_link(tool: dict) -> str:
-    if tool.get("reviewed") and tool.get("review_slug"):
-        return f'<a href="../reviews/{tool["review_slug"]}/">Review</a>'
-    return "—"
+def _ledger(tools: list[dict]) -> str:
+    items = []
+    for tool in tools:
+        name = html.escape(tool.get("name", ""))
+        if tool.get("review_slug"):
+            name = f'<a href="../reviews/{tool["review_slug"]}/">{name}</a>'
+        about = html.escape(tool.get("description") or "")
+        facts = [tool.get("latest_version") or ""]
+        if tool.get("stars") is not None:
+            facts.append(f"{_stars(tool)} stars")
+        meta = "<br>".join(html.escape(fact) for fact in facts if fact)
+        items.append(
+            f'<li><div><h3>{name}</h3><p>{about}</p></div><span class="meta">{meta}</span></li>'
+        )
+    return "\n".join(['<ol class="ledger ledger--undated">', *items, "</ol>"])
 
 
 def _slug_candidates(tool: dict) -> list[str]:
@@ -249,27 +270,17 @@ def generate_tools_page(tools: list[dict], ratings: dict[str, dict[str, str]]) -
         eco_label = ECOSYSTEM_LABELS.get(
             tool.get("ecosystem", ""), tool.get("ecosystem", "")
         )
-        version = tool.get("latest_version") or "—"
-        stars = f"{tool['stars']:,}" if tool.get("stars") is not None else "—"
-        dist_link = _dist_link(tool)
-        review = _review_link(tool)
-        name = tool.get("name", "")
-        repo = tool.get("repo")
-        safe_name = html.escape(name)
-        safe_repo = html.escape(repo or "", quote=True)
-        name_cell = (
-            f'<a href="{safe_repo}" target="_blank" rel="noopener noreferrer">{safe_name}</a>'
-            if repo
-            else safe_name
-        )
+        name = html.escape(tool.get("name", ""))
+        if tool.get("reviewed") and tool.get("review_slug"):
+            name = f'<a href="../reviews/{tool["review_slug"]}/">{name}</a>'
+        about = html.escape(tool.get("description") or "")
         return (
             "        <tr>"
-            f'<td class="tools-table__name">{name_cell}</td>'
+            f'<td><span class="name">{name}</span> <span class="about">{about}</span></td>'
             f"<td>{html.escape(eco_label)}</td>"
-            f'<td class="tools-table__version">{html.escape(version)}</td>'
-            f"<td>{html.escape(stars)}</td>"
-            f"<td>{dist_link}</td>"
-            f"<td>{review}</td>"
+            f"<td>{html.escape(tool.get('latest_version') or '—')}</td>"
+            f"<td>{_stars(tool)}</td>"
+            f"<td>{_source_links(tool)}</td>"
             "</tr>"
         )
 
@@ -279,14 +290,7 @@ def generate_tools_page(tools: list[dict], ratings: dict[str, dict[str, str]]) -
             [
                 '<table class="tools-table">',
                 "    <thead>",
-                "        <tr>",
-                "            <th>Tool</th>",
-                "            <th>Ecosystem</th>",
-                "            <th>Latest Version</th>",
-                "            <th>Stars</th>",
-                "            <th>Distribution</th>",
-                "            <th>Review</th>",
-                "        </tr>",
+                "        <tr><th>Tool</th><th>Language</th><th>Latest</th><th>Stars</th><th>Links</th></tr>",
                 "    </thead>",
                 "    <tbody>",
                 *rows,
@@ -302,7 +306,7 @@ def generate_tools_page(tools: list[dict], ratings: dict[str, dict[str, str]]) -
         for bucket in ("recommended", "situational", "not_recommended")
     }
     tables = "\n\n".join(
-        f"## {heading} ({len(grouped_tools[bucket])})\n\n{render_table(grouped_tools[bucket])}"
+        f"## {heading}\n\n{render_table(grouped_tools[bucket])}"
         for bucket, heading in (
             ("recommended", "Recommended"),
             ("situational", "Situational"),
@@ -310,28 +314,24 @@ def generate_tools_page(tools: list[dict], ratings: dict[str, dict[str, str]]) -
         )
     )
 
-    reviewed_count = sum(1 for t in tools if t.get("reviewed"))
-
-    return f"""Title: All Changelog and Release Tools
+    return f"""Title: Tools
+Seo_Title: All changelog and release tools
 Date: 2026-05-31
 Slug: tools
 sortorder: 2
+Wide: true
+Dek: Every changelog and release tool we have reviewed, with a verdict for each.
 Summary: Compare {len(tools)} changelog and release tools by ecosystem, latest version, GitHub stars and verdict, with a full review of each.
 
-## Tool Inventory
-
-{len(tools)} tools tracked &nbsp;·&nbsp; {reviewed_count} reviewed.
+<div class="filter" data-filter hidden>
+<label for="tool-filter">Filter</label> <input id="tool-filter" type="search" placeholder="monorepo" autocomplete="off"> <span role="status"></span>
+</div>
 
 {tables}
 
-## How to Add a Tool
+## Missing a tool?
 
-Open an issue or PR on the [GitHub repository](https://github.com/matthewdeanmartin/the_changelog_ecosystem).
-
-Include:
-- Tool name and repository or distribution URL
-- Ecosystem and distribution channel
-- One-line description
+[Open an issue](https://github.com/matthewdeanmartin/the_changelog_ecosystem/issues) with its name, a link, and a line about what it does.
 """
 
 
@@ -376,16 +376,10 @@ def generate_ecosystem_page(
         )
         if not bucket_tools:
             continue
-        sections.append(f"## {heading} ({len(bucket_tools)})")
-        for t in bucket_tools:
-            slug = t.get("review_slug")
-            name = t.get("name", "")
-            desc = t.get("description") or ""
-            link = f"[{name}](../reviews/{slug}/)" if slug else name
-            sections.append(f"- **{link}** — {desc}")
+        sections.append(f"## {heading}\n\n{_ledger(bucket_tools)}\n")
 
     if unreviewed:
-        sections.append(f"\n## On the Radar ({len(unreviewed)})")
+        sections.append("\n## On the Radar\n")
         sections.append("Tracked tools that do not have a full review article yet.")
         sections.append("")
         for t in sorted(unreviewed, key=lambda t: t.get("name", "").lower()):
@@ -405,19 +399,22 @@ def generate_ecosystem_page(
         else 50
     )
 
+    search_label = SEARCH_LABELS.get(ecosystem, label)
     names = [t["name"] for t in grouped_reviewed["recommended"]]
     names += [t["name"] for t in grouped_reviewed["situational"]]
     examples = ", ".join(names[:3])
     if len(eco_tools) == 1:
-        summary = f"Changelog and release management for {label}: review of {examples or eco_tools[0]['name']}."
+        summary = f"Changelog and release management for {search_label}: review of {examples or eco_tools[0]['name']}."
     else:
-        summary = f"Compare {len(eco_tools)} changelog and release management tools for {label}"
+        summary = f"Compare {len(eco_tools)} changelog and release management tools for {search_label}"
         summary += f", including {examples}." if examples else "."
 
-    return f"""Title: {label} Changelog and Release Tools
+    return f"""Title: {label}
+Seo_Title: Changelog and release tools for {search_label}
 Date: 2026-05-31
 Slug: {ecosystem}
 sortorder: {sortorder}
+Dek: {len(eco_tools)} {"tool" if len(eco_tools) == 1 else "tools"}, grouped by verdict.
 Summary: {summary}
 
 {body}
@@ -489,10 +486,12 @@ def generate_gha_page(
     body = "\n".join(sections)
     tier1 = sum(1 for t in gha if t.get("gha_tier") == 1)
 
-    return f"""Title: GitHub Actions for Changelogs and Release Notes
+    return f"""Title: GitHub Actions
+Seo_Title: GitHub Actions for changelogs and release notes
 Date: 2026-07-01
 Slug: github-actions
 sortorder: 8
+Dek: {len(gha)} actions, grouped by what they do.
 Summary: {len(gha)} GitHub Actions for changelogs and release notes, grouped by what they do: changelog editing, note generation, Conventional Commits and full releases.
 
 ## About This Page

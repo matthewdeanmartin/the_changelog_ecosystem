@@ -1,0 +1,17 @@
+# {{ SITENAME }}
+
+> {{ SITESUBTITLE }} Reviews state the version tested. The author of this site also maintains keepachangelog-manager-fork, one of the tools reviewed.
+
+## Tools
+
+{% for article in articles | sort(attribute="title") if article.slug in TOOLS -%}
+- [{{ article.title }}]({{ SITEURL }}/{{ article.url }}): {{ VERDICT_LABELS[TOOLS[article.slug].verdict] }}. {{ article.summary | striptags }}
+{% endfor %}
+## Guides and comparisons
+
+{% for page in pages | sort_by_sortorder if page.url -%}
+- [{{ page.title }}]({{ SITEURL }}/{{ page.url }}): {{ page.summary | striptags }}
+{% endfor -%}
+{% for article in articles | sort(attribute="title") if article.slug not in TOOLS -%}
+- [{{ article.title }}]({{ SITEURL }}/{{ article.url }}): {{ article.summary | striptags }}
+{% endfor -%}

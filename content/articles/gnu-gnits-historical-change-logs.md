@@ -4,7 +4,7 @@ Slug: gnu-gnits-historical-change-logs
 Ecosystem: Cross
 Tags: gnu, gnits, change-classification, changelog-history
 Tool_Status: research
-Summary: Stub article on GNU/Gnits-style change logs and their relationship to modern changelog categories.
+Summary: What GNU-style change logs recorded, and how they relate to the changelog categories used today.
 
 ## Overview
 

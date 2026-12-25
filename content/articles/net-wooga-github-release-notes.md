@@ -19,8 +19,8 @@ This is a narrower and more legacy entry than JetBrains' changelog plugin or Dif
 
 A reproducible hands-on experiment for this tool lives in [`examples/java/net-wooga-github-release-notes/`](https://github.com/matthewdeanmartin/the_changelog_ecosystem/tree/main/examples/java/net-wooga-github-release-notes).
 
-<div style="background:#fff8c4;border:1px solid #e0c000;padding:1em;border-radius:4px;margin:1em 0;">
-<strong>⚠️ Heads-up:</strong> In our hands-on testing (see the linked experiment), this plugin could not be driven through any life cycle: applied exactly as the Gradle Plugin Portal documents, every build failed with "Plugin … was not found" because the artifact is not actually distributed through the Plugin Portal — it lives in a Wooga-specific Maven repository that must be added to <code>pluginManagement</code> first. Even once resolved, the plugin is CI-only: it needs live GitHub API access and a <code>GITHUB_TOKEN</code>, and produces no local changelog file. It appears to be internal Wooga tooling made technically public. It is not unusable inside the Wooga ecosystem, but for general adoption you would likely need to fork it and fix the distribution yourself. See the hands-on findings below.
+<div class="notice">
+<strong>Heads-up:</strong> In our hands-on testing (see the linked experiment), this plugin could not be driven through any life cycle: applied exactly as the Gradle Plugin Portal documents, every build failed with "Plugin … was not found" because the artifact is not actually distributed through the Plugin Portal — it lives in a Wooga-specific Maven repository that must be added to <code>pluginManagement</code> first. Even once resolved, the plugin is CI-only: it needs live GitHub API access and a <code>GITHUB_TOKEN</code>, and produces no local changelog file. It appears to be internal Wooga tooling made technically public. It is not unusable inside the Wooga ecosystem, but for general adoption you would likely need to fork it and fix the distribution yourself. See the hands-on findings below.
 </div>
 
 ## Installation

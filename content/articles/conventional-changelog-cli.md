@@ -13,8 +13,8 @@ Summary: Command-line wrapper around the conventional-changelog engine for scrip
 
 A reproducible hands-on experiment for this tool lives in [`examples/node/conventional-changelog-cli/`](https://github.com/matthewdeanmartin/the_changelog_ecosystem/tree/main/examples/node/conventional-changelog-cli).
 
-<div style="background:#fff8c4;border:1px solid #e0c000;padding:1em;border-radius:4px;margin:1em 0;">
-<strong>⚠️ Heads-up:</strong> In our hands-on testing (see the linked experiment), this package prints a deprecation warning at install time and silently dropped the body of a breaking-change (<code>feat!:</code>) commit — producing a structurally broken CHANGELOG with no error and exit code 0. It is not unusable for plain <code>feat:</code>/<code>fix:</code> commits, but it is a dead end for new projects and you should validate output after any breaking-change commit (or fork/replace it). See the hands-on findings below.
+<div class="notice">
+<strong>Heads-up:</strong> In our hands-on testing (see the linked experiment), this package prints a deprecation warning at install time and silently dropped the body of a breaking-change (<code>feat!:</code>) commit — producing a structurally broken CHANGELOG with no error and exit code 0. It is not unusable for plain <code>feat:</code>/<code>fix:</code> commits, but it is a dead end for new projects and you should validate output after any breaking-change commit (or fork/replace it). See the hands-on findings below.
 </div>
 
 ## Overview

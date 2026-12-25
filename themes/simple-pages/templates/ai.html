@@ -1,0 +1,19 @@
+{% extends "page.html" %}
+{% block extra %}
+<h2 id="people">People</h2>
+{% for person in CREDITS.humans %}
+<ol class="ledger">
+    <li><time datetime="{{ person.since }}">{{ person.since }}</time><div><h3><a href="{{ person.url }}">{{ person.name | e }}</a></h3><p>{{ person.role | e }}</p></div></li>
+</ol>
+{% endfor %}
+<h2 id="models">Models and tools</h2>
+<ol class="ledger">
+    {% for s in CREDITS.sessions | reverse %}
+    <li>
+        <time datetime="{{ s.date }}">{{ s.date }}</time>
+        <div><h3>{{ s.model if s.model.startswith("Claude") else s.tool }} <small>{{ s.tool if s.model.startswith("Claude") else s.model }}</small></h3><p>{{ s.line | e }}</p></div>
+        <a href="{{ REPO_URL }}/{{ s.path }}">{{ s.source | e }}</a>
+    </li>
+    {% endfor %}
+</ol>
+{% endblock %}

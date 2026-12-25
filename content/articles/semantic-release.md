@@ -13,8 +13,8 @@ Summary: Fully automated, CI-native release workflow for Conventional Commits pr
 
 A reproducible hands-on experiment for this tool lives in [`examples/node/semantic-release/`](https://github.com/matthewdeanmartin/the_changelog_ecosystem/tree/main/examples/node/semantic-release).
 
-<div style="background:#fff8c4;border:1px solid #e0c000;padding:1em;border-radius:4px;margin:1em 0;">
-<strong>⚠️ Heads-up:</strong> In our hands-on testing (see the linked experiment), we could not drive semantic-release through the release life cycle offline. Even <code>--dry-run --no-ci</code> calls <code>git ls-remote</code> against the project's remote before analyzing a single commit and aborts on an authentication/connectivity failure — no version, no changelog, no preview. This is not a bug so much as the tool's CI-native design: it works as intended in a properly configured CI pipeline with a reachable, authenticated remote, but it is effectively not locally operable. Plan for a "set up CI first, then verify in CI" onboarding path. See the hands-on findings below.
+<div class="notice">
+<strong>Heads-up:</strong> In our hands-on testing (see the linked experiment), we could not drive semantic-release through the release life cycle offline. Even <code>--dry-run --no-ci</code> calls <code>git ls-remote</code> against the project's remote before analyzing a single commit and aborts on an authentication/connectivity failure — no version, no changelog, no preview. This is not a bug so much as the tool's CI-native design: it works as intended in a properly configured CI pipeline with a reachable, authenticated remote, but it is effectively not locally operable. Plan for a "set up CI first, then verify in CI" onboarding path. See the hands-on findings below.
 </div>
 
 ## Overview

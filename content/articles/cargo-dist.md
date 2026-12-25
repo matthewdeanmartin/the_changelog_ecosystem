@@ -19,8 +19,8 @@ It is adjacent to changelog tooling rather than a primary changelog editor. Its 
 
 A reproducible hands-on experiment for this tool lives in [`examples/rust/cargo-dist/`](https://github.com/matthewdeanmartin/the_changelog_ecosystem/tree/main/examples/rust/cargo-dist).
 
-<div style="background:#fff8c4;border:1px solid #e0c000;padding:1em;border-radius:4px;margin:1em 0;">
-<strong>⚠️ Heads-up:</strong> In our hands-on testing (see the linked experiment), cargo-dist could not be driven through any non-trivial command in an offline container. Every command (<code>init</code>, <code>plan</code>, <code>manifest</code>) failed with <em>"Github CI support requires you to specify the URL of your repository"</em> because there is no <code>--local</code>/<code>--skip-ci</code> mode. The tool is not unusable — it is simply designed to run against a real GitHub remote inside CI. To exercise it locally you must pre-seed a <code>repository</code> URL in <code>Cargo.toml</code>. See the hands-on findings below.
+<div class="notice">
+<strong>Heads-up:</strong> In our hands-on testing (see the linked experiment), cargo-dist could not be driven through any non-trivial command in an offline container. Every command (<code>init</code>, <code>plan</code>, <code>manifest</code>) failed with <em>"Github CI support requires you to specify the URL of your repository"</em> because there is no <code>--local</code>/<code>--skip-ci</code> mode. The tool is not unusable — it is simply designed to run against a real GitHub remote inside CI. To exercise it locally you must pre-seed a <code>repository</code> URL in <code>Cargo.toml</code>. See the hands-on findings below.
 </div>
 
 ## Installation

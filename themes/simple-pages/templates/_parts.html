@@ -1,0 +1,20 @@
+{% macro verdict(value) -%}
+<span class="verdict verdict--{{ value }}">{{ VERDICT_LABELS[value] }}</span>
+{%- endmacro %}
+
+{% macro entry(article, dated=true) -%}
+{%- set tool = TOOLS.get(article.slug) %}
+{%- set day = (article.modified or article.date).strftime("%Y-%m-%d") %}
+<li class="h-entry">
+    {% if dated %}<time class="{{ 'dt-updated' if article.modified else 'dt-published' }}" datetime="{{ day }}">{{ day }}</time>{% endif %}
+    <div>
+        <h3><a class="p-name u-url" href="{{ SITEURL }}/{{ article.url }}">{{ article.title | e }}</a></h3>
+        <p class="p-summary">{{ article.summary | striptags | e }}</p>
+    </div>
+    {% if tool %}{{ verdict(tool.verdict) }}{% endif %}
+</li>
+{%- endmacro %}
+
+{% macro edit_links(path) -%}
+<p class="edit"><a href="{{ REPO_URL }}/commits/main/content/{{ path }}">History</a> · <a href="{{ REPO_URL }}/edit/main/content/{{ path }}">Suggest a correction</a></p>
+{%- endmacro %}

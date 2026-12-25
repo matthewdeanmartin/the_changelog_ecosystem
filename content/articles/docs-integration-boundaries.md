@@ -4,7 +4,7 @@ Slug: docs-integration-boundaries
 Ecosystem: Cross
 Tags: docs, templates, markdown, release-notes
 Tool_Status: research
-Summary: Stub article on where changelog tooling ends and documentation tooling begins.
+Summary: Where changelog tools end and documentation tools begin.
 
 ## Overview
 

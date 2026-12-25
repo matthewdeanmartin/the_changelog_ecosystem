@@ -1,54 +1,45 @@
-Title: About The Changelog Ecosystem
+Title: About
+Seo_Title: About this site
 Date: 2026-05-31
 Slug: about
 sortorder: 3
+Dek: Who runs this site, how the reviews are done, and a conflict of interest.
 Summary: Who runs The Changelog Ecosystem, how changelog tools are tested and reviewed, and the conflict of interest to know about.
 
-## Why This Exists
+## Why this exists
 
-Managing changelogs is a small but surprisingly painful part of the software development lifecycle.
-Every ecosystem has solved it differently, and the solutions range from excellent to abandoned.
+I maintain a changelog tool, [keepachangelog-manager-fork]({filename}../articles/keepachangelog-manager.md). While working on it I kept asking how it compared with everything else, and there was no good place to find out. So I made one.
 
-This site started after too much time was spent on
-[keepachangelog-manager-fork]({filename}../articles/keepachangelog-manager.md) —
-a Python tool that implements the [Keep a Changelog](https://keepachangelog.com/) spec with
-validation, task staging, formatting, and release automation. After building it, the question became:
-*how does it compare to everything else out there?*
+It is also a way for people to find my tool.
 
-Answering that question is what this site is for.
+## Conflict of interest
 
-## Scope
+I review my own tool here. That review says so at the top and lists its limitations and alternatives. The verdict is still my own opinion of my own work, so compare it with the others before you choose.
 
-We cover tools that:
+## How reviews are done
 
-- **Generate** changelogs from git history or commit messages
-- **Manage** changelog files (add entries, validate format, bump versions)
-- **Publish** release notes to GitHub Releases, GitLab, etc.
-- **Validate** existing changelogs against a spec (e.g. Keep a Changelog)
-- **Integrate** changelog management into CI/CD pipelines
+Most tools are put through the same small project in a Docker container: three releases, including a breaking change. The [experiments](https://github.com/matthewdeanmartin/the_changelog_ecosystem/tree/main/examples) are public, so you can run them yourself.
 
-We focus on tools with a **distribution channel** (npm, PyPI, crates.io, etc.) so we can
-track metadata like version history, download counts, and maintenance activity.
+- A review marked *hands-on* in its tags includes results from a real run.
+- Other reviews are based on documentation. They are less reliable.
+- Each review shows the version we looked at. The latest version is listed next to it when it is different.
 
-## Methodology
+Much of the text is drafted with AI. [AI credits]({filename}ai.md) has the details.
 
-Reviews are based on:
+## What the verdicts mean
 
-1. Reading the documentation
-2. Installing and running the tool against a sample project
-3. Examining configuration complexity and output quality
-4. Checking GitHub for maintenance signals (last commit, open issues, stars)
+| Verdict | Meaning |
+|---|---|
+| Recommended | A good default for the job it does, sometimes with caveats |
+| Situational | Useful if your needs match, or too new to be a default |
+| Not recommended | Broken, abandoned, or replaced by something better |
 
-All reviews note the version tested and the date reviewed, since tool quality changes over time.
+## What is covered
 
-## Conflict of Interest
+Tools that write, check, or publish changelogs and release notes. Hosted products for customer announcements are a different thing, and are left out.
 
-This site's author also maintains
-[keepachangelog-manager-fork]({filename}../articles/keepachangelog-manager.md)
-([source](https://github.com/matthewdeanmartin/keepachangelog-manager)),
-one of the tools reviewed here. That review carries a disclosure at the top. Its verdict
-is our own assessment of our own tool, so compare it with the alternatives before choosing.
+## Found a mistake?
 
-## Author
+Reviews and guides have a "Suggest a correction" link at the bottom. You can also [open an issue](https://github.com/matthewdeanmartin/the_changelog_ecosystem/issues).
 
-Built by [Matthew Dean Martin](https://github.com/matthewdeanmartin).
+Made by [Matthew Martin](https://github.com/matthewdeanmartin).

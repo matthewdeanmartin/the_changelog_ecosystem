@@ -19,8 +19,8 @@ This is not a modern user-facing release-note generator. It belongs in the surve
 
 A reproducible hands-on experiment for this tool lives in [`examples/java/maven-changelog-plugin/`](https://github.com/matthewdeanmartin/the_changelog_ecosystem/tree/main/examples/java/maven-changelog-plugin).
 
-<div style="background:#fff8c4;border:1px solid #e0c000;padding:1em;border-radius:4px;margin:1em 0;">
-<strong>⚠️ Heads-up:</strong> In our hands-on testing (see the linked experiment), this plugin did not work at all against a modern Git. Every report goal and <code>mvn site</code> failed because the bundled <code>maven-scm</code> <code>gitexe</code> provider invokes <code>git whatchanged</code>, which current Git versions block (<code>fatal: refusing to run without --i-still-use-this</code>). The plugin has no way to pass that flag and no configuration can fix it. It appears unmaintained for modern toolchains — it is not unusable, but you would likely need to pin an old Git binary, find a maintained fork, or patch the maven-scm provider yourself. See the hands-on findings below.
+<div class="notice">
+<strong>Heads-up:</strong> In our hands-on testing (see the linked experiment), this plugin did not work at all against a modern Git. Every report goal and <code>mvn site</code> failed because the bundled <code>maven-scm</code> <code>gitexe</code> provider invokes <code>git whatchanged</code>, which current Git versions block (<code>fatal: refusing to run without --i-still-use-this</code>). The plugin has no way to pass that flag and no configuration can fix it. It appears unmaintained for modern toolchains — it is not unusable, but you would likely need to pin an old Git binary, find a maintained fork, or patch the maven-scm provider yourself. See the hands-on findings below.
 </div>
 
 ## Installation

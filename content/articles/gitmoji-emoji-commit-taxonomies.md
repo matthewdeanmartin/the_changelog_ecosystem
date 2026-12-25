@@ -4,7 +4,7 @@ Slug: gitmoji-emoji-commit-taxonomies
 Ecosystem: Cross
 Tags: gitmoji, commit-schema, change-classification, release-notes
 Tool_Status: research
-Summary: Stub article on Gitmoji-style commit taxonomies and their usefulness for changelog generation.
+Summary: How Gitmoji labels commits with emoji, and whether that helps when generating a changelog.
 
 ## Overview
 

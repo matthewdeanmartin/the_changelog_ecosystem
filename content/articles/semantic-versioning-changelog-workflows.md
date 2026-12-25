@@ -4,7 +4,7 @@ Slug: semantic-versioning-changelog-workflows
 Ecosystem: Cross
 Tags: semantic-versioning, version-bump, changelog, release-automation
 Tool_Status: research
-Summary: Stub article on how semantic versioning interacts with changelog entries and release automation.
+Summary: How semantic versioning works together with changelog entries and automated releases.
 
 ## Overview
 
