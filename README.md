@@ -1,6 +1,6 @@
 # The Change Log Ecosystem
 
-[This is a static site with reviews of all the changlog tools](TODO)
+[This is a static site with reviews of all the changlog tools](https://matthewdeanmartin.github.io/the_changelog_ecosystem/)
 
 I forked keepachangelog-manager (now named keepachangelog-manager-fork) and realized it is undiscoverable.
 
