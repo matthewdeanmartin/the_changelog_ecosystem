@@ -1,0 +1,371 @@
+# GitHub Actions catalog for changelog / release-note tooling.
+#
+# This file is the hand-curated SOURCE for the GitHub Actions surface.
+# `sync_gha_actions.py` upserts these into data/tools.json as records with
+# ecosystem = "github-action" and distribution = "github", so gather_metadata.py
+# auto-fills stars / latest version / archived from the repo.
+#
+# Tiers (see spec/gha_integration_plan.md):
+#   1 = distinct behavior, gets a full review article + tool_ratings.csv row.
+#   2 = GHA wrapper of an already-reviewed engine; NO article. `wraps` points at
+#       the engine's review slug; the catalog row links there + to marketplace.
+#   3 = thin / low-value; one catalog line only, NEVER an article, NEVER on a
+#       recommender surface.
+#
+# Fields:
+#   id              stable slug (also tools.json id + review_slug for tier 1)
+#   name            display name
+#   repo            https://github.com/owner/repo  (drives metadata gather)
+#   marketplace_url GitHub Marketplace listing ("" = link needed)
+#   category        one of the 5 buckets from spec/so_many_gha.md
+#   tier            1 | 2 | 3
+#   wraps           engine review slug (tier 2 only; "" otherwise)
+#   description     one-line summary
+
+[metadata]
+title = "Changelog GitHub Actions"
+generated_on = "2026-07-01"
+source = "spec/so_many_gha.md"
+categories = [
+  "changelog-file-managers",
+  "release-note-generators",
+  "conventional-commits-generators",
+  "full-release-automation",
+  "changesets-ecosystem",
+]
+
+# ── Tier 1: full review ─────────────────────────────────────────────────────────
+
+[[actions]]
+id = "release-drafter"
+name = "Release Drafter"
+repo = "https://github.com/release-drafter/release-drafter"
+marketplace_url = "https://github.com/marketplace/actions/release-drafter"
+category = "release-note-generators"
+tier = 1
+wraps = ""
+description = "Keeps a draft GitHub Release updated as PRs merge, grouping notes by labels and rules."
+
+[[actions]]
+id = "release-please"
+name = "Release Please Action"
+repo = "https://github.com/googleapis/release-please-action"
+marketplace_url = "https://github.com/marketplace/actions/release-please-action"
+category = "conventional-commits-generators"
+tier = 1
+wraps = ""
+description = "Conventional Commits to release PRs: changelog updates, version bumps, tags, GitHub releases."
+
+[[actions]]
+id = "release-changelog-builder-action"
+name = "Release Changelog Builder"
+repo = "https://github.com/mikepenz/release-changelog-builder-action"
+marketplace_url = "https://github.com/marketplace/actions/release-changelog-builder"
+category = "release-note-generators"
+tier = 1
+wraps = ""
+description = "Builds highly customizable release notes / changelog text from GitHub PR and commit data."
+
+[[actions]]
+id = "conventional-changelog-action"
+name = "Conventional Changelog Action"
+repo = "https://github.com/TriPSs/conventional-changelog-action"
+marketplace_url = "https://github.com/marketplace/actions/conventional-changelog-action"
+category = "conventional-commits-generators"
+tier = 1
+wraps = ""
+description = "Bumps version, tags the commit, and generates a changelog from Conventional Commits."
+
+[[actions]]
+id = "changesets-action"
+name = "Changesets Action"
+repo = "https://github.com/changesets/action"
+marketplace_url = "https://github.com/marketplace/actions/changeset-action"
+category = "changesets-ecosystem"
+tier = 1
+wraps = "changesets"
+description = "Standard Changesets workflow: version packages, edit changelogs, and publish."
+
+[[actions]]
+id = "semantic-release-action"
+name = "Action For Semantic Release"
+repo = "https://github.com/cycjimmy/semantic-release-action"
+marketplace_url = "https://github.com/marketplace/actions/action-for-semantic-release"
+category = "full-release-automation"
+tier = 1
+wraps = "semantic-release"
+description = "Runs semantic-release in a workflow; the common entry point for the semantic-release engine."
+
+# ── Tier 2: GHA distribution of an already-reviewed engine ──────────────────────
+
+[[actions]]
+id = "python-semantic-release-action"
+name = "Python Semantic Release"
+repo = "https://github.com/python-semantic-release/python-semantic-release"
+marketplace_url = "https://github.com/marketplace/actions/python-semantic-release"
+category = "full-release-automation"
+tier = 2
+wraps = "python-semantic-release"
+description = "Python-oriented semantic-release: versioning, changelog, and release workflow."
+
+[[actions]]
+id = "go-semantic-release-action"
+name = "go-semantic-release"
+repo = "https://github.com/go-semantic-release/action"
+marketplace_url = "https://github.com/marketplace/actions/go-semantic-release"
+category = "full-release-automation"
+tier = 2
+wraps = "semantic-release"
+description = "Go implementation of semantic-release with optional changelog file output."
+
+[[actions]]
+id = "semantic-release-notes-generator-action"
+name = "Semantic Release Notes Generator"
+repo = "https://github.com/Fresa/release-notes-generator"
+marketplace_url = "https://github.com/marketplace/actions/semantic-release-notes-generator"
+category = "release-note-generators"
+tier = 2
+wraps = "semantic-release-release-notes-generator"
+description = "Thin wrapper around semantic-release/release-notes-generator."
+
+[[actions]]
+id = "git-chglog-action"
+name = "Generate changelog with git-chglog"
+repo = "https://github.com/nuuday/github-changelog-action"
+marketplace_url = "https://github.com/marketplace/actions/generate-changelog-with-git-chglog"
+category = "conventional-commits-generators"
+tier = 2
+wraps = "git-chglog"
+description = "Uses git-chglog to create CHANGELOG.md from SemVer tags and Conventional Commits."
+
+[[actions]]
+id = "changeset-github-release-action"
+name = "Changeset Github Release"
+repo = ""
+marketplace_url = "https://github.com/marketplace/actions/changeset-github-release"
+category = "changesets-ecosystem"
+tier = 2
+wraps = "changesets-changelog-github"
+description = "Creates GitHub releases from the CHANGELOG.md generated by Changesets."
+
+[[actions]]
+id = "changesets-dependencies-action"
+name = "ChangesetsDependencies"
+repo = "https://github.com/the-guild-org/changesets-dependencies-action"
+marketplace_url = "https://github.com/marketplace/actions/changesetsdependencies"
+category = "changesets-ecosystem"
+tier = 2
+wraps = "changesets"
+description = "Automates Changeset creation based on dependency changes."
+
+# ── Tier 3: thin / low-value, catalog line only ─────────────────────────────────
+
+[[actions]]
+id = "keep-a-changelog-action"
+name = "Keep-a-Changelog Action"
+repo = "https://github.com/release-flow/keep-a-changelog-action"
+marketplace_url = "https://github.com/marketplace/actions/keep-a-changelog-action"
+category = "changelog-file-managers"
+tier = 3
+wraps = ""
+description = "Bump/query operations on Keep a Changelog + SemVer files."
+
+[[actions]]
+id = "keep-a-changelog-new-release"
+name = "Keep A Changelog - New Release"
+repo = ""
+marketplace_url = "https://github.com/marketplace/actions/keep-a-changelog-new-release"
+category = "changelog-file-managers"
+tier = 3
+wraps = ""
+description = "Promotes [Unreleased] to a versioned section, updates tag links, inserts a new Unreleased."
+
+[[actions]]
+id = "add-changelog-entry"
+name = "Add Changelog Entry"
+repo = "https://github.com/claudiodekker/changelog-updater"
+marketplace_url = "https://github.com/marketplace/actions/add-changelog-entry"
+category = "changelog-file-managers"
+tier = 3
+wraps = ""
+description = "Programmatically updates a Keep a Changelog 1.0.0 formatted file."
+
+[[actions]]
+id = "extract-release-notes"
+name = "Extract Release Notes"
+repo = ""
+marketplace_url = "https://github.com/marketplace/actions/extract-release-notes"
+category = "changelog-file-managers"
+tier = 3
+wraps = ""
+description = "Extracts release notes from a Keep a Changelog formatted changelog."
+
+[[actions]]
+id = "changelog-validator"
+name = "Changelog Validator"
+repo = "https://github.com/crajapakshe/changelog-validator"
+marketplace_url = "https://github.com/marketplace/actions/changelog-validator"
+category = "changelog-file-managers"
+tier = 3
+wraps = ""
+description = "Validates that CHANGELOG.md exists and follows Keep a Changelog format."
+
+[[actions]]
+id = "changelog-from-conventional-commits"
+name = "Changelog from Conventional Commits"
+repo = ""
+marketplace_url = "https://github.com/marketplace/actions/changelog-from-conventional-commits"
+category = "conventional-commits-generators"
+tier = 3
+wraps = ""
+description = "Generates changelog between the latest/previous tag or an explicit tag range."
+
+[[actions]]
+id = "auto-generate-changelog"
+name = "Auto-generate CHANGELOG"
+repo = ""
+marketplace_url = "https://github.com/marketplace/actions/auto-generate-changelog"
+category = "conventional-commits-generators"
+tier = 3
+wraps = ""
+description = "Generates CHANGELOG.md from Conventional Commits; can update a branch or open a PR."
+
+[[actions]]
+id = "conventional-changelog-generator"
+name = "Conventional changelog generator"
+repo = "https://github.com/quant-eagle/conventional-changelog-generator"
+marketplace_url = "https://github.com/marketplace/actions/conventional-changelog-generator"
+category = "conventional-commits-generators"
+tier = 3
+wraps = ""
+description = "Generates a changelog from conventional commit history for the latest tag."
+
+[[actions]]
+id = "generic-conventional-changelog"
+name = "Generic Conventional Changelog"
+repo = "https://github.com/dlavrenuek/conventional-changelog-action"
+marketplace_url = "https://github.com/marketplace/actions/generic-conventional-changelog"
+category = "conventional-commits-generators"
+tier = 3
+wraps = ""
+description = "Generates a changelog from conventional commits between two refs."
+
+[[actions]]
+id = "tag-changelog"
+name = "Tag Changelog"
+repo = ""
+marketplace_url = "https://github.com/marketplace/actions/tag-changelog"
+category = "conventional-commits-generators"
+tier = 3
+wraps = ""
+description = "On a SemVer tag push, creates changelog text from commits since the previous tag."
+
+[[actions]]
+id = "go-changelog-action"
+name = "Go Changelog Generator"
+repo = "https://github.com/somaz94/go-changelog-action"
+marketplace_url = "https://github.com/marketplace/actions/go-changelog-generator"
+category = "conventional-commits-generators"
+tier = 3
+wraps = ""
+description = "Go-based changelog generator; parses Conventional Commits, supports an unreleased section."
+
+[[actions]]
+id = "rtf42-conventional-changelog-action"
+name = "rtf42-conventional-changelog-action"
+repo = "https://github.com/MultiTheFranky/changelog-action"
+marketplace_url = "https://github.com/marketplace/actions/rtf42-conventional-changelog-action"
+category = "conventional-commits-generators"
+tier = 3
+wraps = ""
+description = "Updates a changelog from conventional commits since the latest tag or a tag range."
+
+[[actions]]
+id = "chalogen"
+name = "Chalogen"
+repo = "https://github.com/AlexxNB/chalogen"
+marketplace_url = "https://github.com/marketplace/actions/chalogen"
+category = "conventional-commits-generators"
+tier = 3
+wraps = ""
+description = "CHANGELOG.md generator from commits and tags with Conventional Commits support."
+
+[[actions]]
+id = "conventional-bump-and-changelog"
+name = "Conventional Bump and Changelog"
+repo = "https://github.com/bsord/conventional-changelog-action"
+marketplace_url = "https://github.com/marketplace/actions/conventional-bump-and-changelog"
+category = "conventional-commits-generators"
+tier = 3
+wraps = ""
+description = "Fork/variant of Conventional Changelog Action: bump, tag, and generate changelog."
+
+[[actions]]
+id = "release-notes-generator-milestone"
+name = "Release notes generator (milestone)"
+repo = "https://github.com/metcalfc/changelog-generator"
+marketplace_url = "https://github.com/marketplace/actions/release-notes-generator"
+category = "release-note-generators"
+tier = 3
+wraps = ""
+description = "Generates release notes when a milestone is closed."
+
+[[actions]]
+id = "release-notes-action"
+name = "release-notes-action"
+repo = ""
+marketplace_url = "https://github.com/marketplace/actions/release-notes-action"
+category = "release-note-generators"
+tier = 3
+wraps = ""
+description = "Generates release notes like GitHub's release publish panel using the GitHub API."
+
+[[actions]]
+id = "changesets-gh"
+name = "Changesets-GH"
+repo = ""
+marketplace_url = "https://github.com/marketplace/actions/changesets-gh"
+category = "changesets-ecosystem"
+tier = 3
+wraps = ""
+description = "Runs Changesets version/publish; the version command edits changelogs and deletes changesets."
+
+[[actions]]
+id = "changesets-snapshot"
+name = "ChangesetsSnapshot"
+repo = ""
+marketplace_url = "https://github.com/marketplace/actions/changesetssnapshot"
+category = "changesets-ecosystem"
+tier = 3
+wraps = ""
+description = "Snapshot release workflow for Changesets on PRs."
+
+[[actions]]
+id = "changelog-updater"
+name = "Changelog Updater"
+repo = ""
+marketplace_url = "https://github.com/marketplace/actions/changelog-updater"
+category = "changelog-file-managers"
+tier = 3
+wraps = ""
+description = "Inserts release notes into a changelog file."
+
+[[actions]]
+id = "conventional-changelog-reader"
+name = "Conventional Changelog Reader"
+repo = ""
+marketplace_url = "https://github.com/marketplace/actions/conventional-changelog-reader"
+category = "changelog-file-managers"
+tier = 3
+wraps = ""
+description = "Reads data from CHANGELOG.md files following Conventional Changelog output."
+
+[[actions]]
+id = "create-release-notes-from-changelog"
+name = "Create release notes from changelog"
+repo = "https://github.com/rhysd/changelog-from-release"
+marketplace_url = "https://github.com/marketplace/actions/create-release-notes-from-changelog"
+category = "changelog-file-managers"
+tier = 3
+wraps = ""
+description = "Extracts a version section from a Keep a Changelog file into a release-note file."
