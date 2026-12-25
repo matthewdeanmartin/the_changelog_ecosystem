@@ -5,7 +5,7 @@ Ecosystem: Cross
 Tags: backfill, cli, cross
 Tool_URL: https://github.com/rhysd/changelog-from-release
 Tool_Version: 3.9.1
-Tool_Status: unmaintained
+Tool_Status: active
 Summary: Small CLI that backfills/generates a Markdown changelog from existing GitHub Releases.
 
 
@@ -65,10 +65,10 @@ It does not replace tools such as Release Drafter, release-please, git-cliff, or
 - Latest version: **3.9.1**
 - Last release: **2025-10-19**
 - GitHub stars: **111**
-- Appears actively maintained.
+- Maintained at a slow pace; not archived.
 - Repository: <a href="https://github.com/rhysd/changelog-from-release" target="_blank" rel="noopener noreferrer">https://github.com/rhysd/changelog-from-release</a>
 
-The project is small but has a recent release in the site metadata. Treat it as a focused utility rather than a broad platform dependency.
+The project is small, and its last release and commits date from October 2025. Treat it as a focused utility rather than a broad platform dependency.
 
 ## Verdict
 

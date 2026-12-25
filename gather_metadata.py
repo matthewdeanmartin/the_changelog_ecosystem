@@ -203,6 +203,22 @@ def fetch_maven(tool: dict, session: requests.Session) -> dict:
     }
 
 
+def fetch_packagist(tool: dict, session: requests.Session) -> dict:
+    data = http_cache.get(
+        f"https://repo.packagist.org/p2/{tool['package_id']}.json",
+        session=session,
+    )
+    # Tagged releases only, newest first; dev branches live in a separate file.
+    versions = (data or {}).get("packages", {}).get(tool["package_id"], [])
+    if not versions:
+        return {}
+    latest = versions[0]
+    return {
+        "latest_version": (latest.get("version") or "").lstrip("v") or None,
+        "last_release_date": (latest.get("time") or "")[:10] or None,
+    }
+
+
 def fetch_github(tool: dict, session: requests.Session) -> dict:
     """Fetch stars, archived, and latest release date from GitHub."""
     repo_url = tool.get("repo") or ""
@@ -268,6 +284,7 @@ FETCHERS: dict[str, callable] = {
     "rubygems": fetch_rubygems,
     "nuget": fetch_nuget,
     "maven": fetch_maven,
+    "packagist": fetch_packagist,
     "github": fetch_github,
 }
 
@@ -318,7 +335,9 @@ def main() -> None:
                 # registry owns version/date; GitHub only fills those gaps.
                 for field in ("stars", "archived", "latest_version", "last_release_date"):
                     refresh = args.force and field in ("stars", "archived")
-                    if gh_data.get(field) is not None and (refresh or tool.get(field) is None):
+                    if gh_data.get(field) is not None and (
+                        refresh or (tool.get(field) is None and updates.get(field) is None)
+                    ):
                         updates[field] = gh_data[field]
                 time.sleep(0.3)
             except Exception as exc:

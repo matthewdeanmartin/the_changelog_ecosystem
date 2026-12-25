@@ -1,11 +1,12 @@
 Title: github-release-from-changelog
 Date: 2026-05-31
+Modified: 2026-12-25
 Slug: github-release-from-changelog
 Ecosystem: Node
-Tags: github-integration, node, npm-cli, github-releases, changelog-to-release-notes, unmaintained
+Tags: github-integration, node, npm-cli, github-releases, changelog-to-release-notes
 Tool_URL: https://www.npmjs.com/package/github-release-from-changelog
-Tool_Version: 2.1.1
-Tool_Status: unmaintained
+Tool_Version: 3.0.0
+Tool_Status: mature
 Summary: CLI that extracts the relevant changelog section and creates/updates a GitHub Release for a tag.
 
 
@@ -25,18 +26,20 @@ npm install --save-dev github-release-from-changelog
 ## What It Does
 
 - Reads a changelog file.
-- Finds the section matching a release tag or version.
+- Finds the section matching the `version` in `package.json`.
 - Creates or updates the corresponding GitHub Release.
 - Keeps release body text aligned with `CHANGELOG.md`.
 
 ## Configuration
 
-Configuration is mostly CLI flags and environment variables:
+There are three options: `--filename`, `--dryRun` and `--debug`. The version and repository come from `package.json`, and authentication from `GITHUB_TOKEN`:
 
 ```bash
 GITHUB_TOKEN="$GITHUB_TOKEN" \
-  github-release-from-changelog --changelog CHANGELOG.md --tag v2.1.1
+  github-release-from-changelog --filename CHANGELOG.md --dryRun
 ```
+
+The version must already have a matching Git tag. Version 3 needs Node.js 18 or newer. The tool stops with an error if there is no `package.json`, so it suits npm projects only.
 
 First-run setup is low if the changelog format is predictable and GitHub authentication is already available.
 
@@ -64,11 +67,11 @@ It is intentionally not a versioning or publishing tool.
 
 - Latest version: **3.0.0**
 - Last release: **2026-06-02**
-- Tool status in this survey: **unmaintained** (assigned before 3.0.0, which ended a gap of more than six years; not yet retested)
+- Maintained, but quiet: 3.0.0 was the first release in more than six years. It fixed dependency security advisories and dropped old Node.js versions without changing the CLI.
 - Repository: <a href="https://github.com/MoOx/github-release-from-changelog" target="_blank" rel="noopener noreferrer">https://github.com/MoOx/github-release-from-changelog</a>
 
 ## Verdict
 
 **Verdict: Situational**
 
-Use it only for existing workflows that already depend on extracting GitHub Releases from a committed changelog. For new projects, choose a more active GitHub release tool.
+Use it for npm projects that keep a hand-written changelog and want each version published as a GitHub Release. Choose a more active tool if you need regular updates or anything beyond that one step.

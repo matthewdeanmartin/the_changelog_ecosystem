@@ -30,7 +30,7 @@ for completeness. Inclusion here is **not** an endorsement.
 
 - **[Release Changelog Builder](../reviews/release-changelog-builder-action/)** — Builds highly customizable release notes / changelog text from GitHub PR and commit data. (873⭐ · [Marketplace](https://github.com/marketplace/actions/release-changelog-builder))
 - **[Release Drafter](../reviews/release-drafter/)** — GitHub Action that keeps a draft release updated as PRs merge, grouping release notes by labels and rules. (3,963⭐ · [Marketplace](https://github.com/marketplace/actions/release-drafter))
-- **Semantic Release Notes Generator** — Thin wrapper around semantic-release/release-notes-generator; wraps [semantic-release-release-notes-generator](../reviews/semantic-release-release-notes-generator/) ([Marketplace](https://github.com/marketplace/actions/semantic-release-notes-generator))
+- **Semantic Release Notes Generator** — Thin wrapper around semantic-release/release-notes-generator; wraps [semantic-release-release-notes-generator](../reviews/semantic-release-release-notes-generator/) (3⭐ · [Marketplace](https://github.com/marketplace/actions/semantic-release-notes-generator))
 - Release notes generator (milestone) — Generates release notes when a milestone is closed. ([Marketplace](https://github.com/marketplace/actions/release-notes-generator))
 - release-notes-action — Generates release notes like GitHub's release publish panel using the GitHub API. ([Marketplace](https://github.com/marketplace/actions/release-notes-action))
 
@@ -53,7 +53,7 @@ for completeness. Inclusion here is **not** an endorsement.
 
 - **[Action For Semantic Release](../reviews/semantic-release-action/)** — Runs semantic-release in a workflow; the common entry point for the semantic-release engine. (706⭐ · [Marketplace](https://github.com/marketplace/actions/action-for-semantic-release))
 - **go-semantic-release** — Go implementation of semantic-release with optional changelog file output; wraps [semantic-release](../reviews/semantic-release/) (43⭐ · [Marketplace](https://github.com/marketplace/actions/go-semantic-release))
-- **Python Semantic Release** — Python-oriented semantic-release: versioning, changelog, and release workflow; wraps [semantic-release](../reviews/semantic-release/) (1,086⭐ · [Marketplace](https://github.com/marketplace/actions/python-semantic-release))
+- **Python Semantic Release** — Python-oriented semantic-release: versioning, changelog, and release workflow; wraps [python-semantic-release](../reviews/python-semantic-release/) (1,086⭐ · [Marketplace](https://github.com/marketplace/actions/python-semantic-release))
 
 ## Changesets ecosystem
 

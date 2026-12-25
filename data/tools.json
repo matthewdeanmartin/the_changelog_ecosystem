@@ -101,6 +101,36 @@
     ]
   },
   {
+    "id": "knope",
+    "name": "Knope",
+    "ecosystem": "cross",
+    "distribution": "crates.io",
+    "package_id": "knope",
+    "repo": "https://github.com/knope-dev/knope",
+    "description": "Release tool that combines Conventional Commits with change files, for any language.",
+    "latest_version": "0.24.0",
+    "last_release_date": "2026-11-13",
+    "stars": 221,
+    "archived": false,
+    "reviewed": true,
+    "review_slug": "knope"
+  },
+  {
+    "id": "sampo",
+    "name": "Sampo",
+    "ecosystem": "cross",
+    "distribution": "npm",
+    "package_id": "sampo",
+    "repo": "https://github.com/bruits/sampo",
+    "description": "Changesets-style releases for repositories that mix Rust, npm, Python, PHP and other packages.",
+    "latest_version": "0.28.0",
+    "last_release_date": "2026-12-21",
+    "stars": 245,
+    "archived": false,
+    "reviewed": true,
+    "review_slug": "sampo"
+  },
+  {
     "id": "changelog-from-release",
     "name": "changelog-from-release",
     "ecosystem": "cross",
@@ -125,12 +155,27 @@
     ]
   },
   {
+    "id": "communique",
+    "name": "communique",
+    "ecosystem": "cross",
+    "distribution": "github",
+    "package_id": "jdx/communique",
+    "repo": "https://github.com/jdx/communique",
+    "description": "AI release notes with editable drafts and support for local models.",
+    "latest_version": "1.11.0",
+    "last_release_date": "2026-12-07",
+    "stars": 143,
+    "archived": false,
+    "reviewed": true,
+    "review_slug": "ai-release-notes-tools"
+  },
+  {
     "id": "glab-changelog",
     "name": "glab changelog",
     "ecosystem": "cross",
     "distribution": "gitlab",
     "package_id": "gitlab-org/cli",
-    "repo": "https://github.com/gitlab-org/cli",
+    "repo": "https://gitlab.com/gitlab-org/cli",
     "description": "GitLab CLI command that generates changelogs from project commits using GitLab changelog configuration.",
     "latest_version": null,
     "last_release_date": null,
@@ -156,7 +201,7 @@
     "ecosystem": "cross",
     "distribution": "gitlab",
     "package_id": "gitlab-org/cli",
-    "repo": "https://github.com/gitlab-org/cli",
+    "repo": "https://gitlab.com/gitlab-org/cli",
     "description": "GitLab CLI release command for creating or updating releases, including using release notes from a file.",
     "latest_version": null,
     "last_release_date": null,
@@ -570,13 +615,17 @@
     "name": "Conventional Bump and Changelog",
     "ecosystem": "github-action",
     "distribution": "github",
-    "package_id": "bsord/conventional-bump-and-changelog",
-    "repo": "https://github.com/bsord/conventional-bump-and-changelog",
+    "package_id": "bsord/conventional-changelog-action",
+    "repo": "https://github.com/bsord/conventional-changelog-action",
     "description": "Fork/variant of Conventional Changelog Action: bump, tag, and generate changelog.",
     "gha_tier": 3,
     "wraps": null,
     "marketplace_url": "https://github.com/marketplace/actions/conventional-bump-and-changelog",
-    "gha_category": "conventional-commits-generators"
+    "gha_category": "conventional-commits-generators",
+    "stars": 0,
+    "archived": false,
+    "latest_version": "3.7.0",
+    "last_release_date": "2020-10-13"
   },
   {
     "id": "conventional-changelog-action",
@@ -687,13 +736,17 @@
     "name": "Generic Conventional Changelog",
     "ecosystem": "github-action",
     "distribution": "github",
-    "package_id": "dlavrenuek/generic-conventional-changelog",
-    "repo": "https://github.com/dlavrenuek/generic-conventional-changelog",
+    "package_id": "dlavrenuek/conventional-changelog-action",
+    "repo": "https://github.com/dlavrenuek/conventional-changelog-action",
     "description": "Generates a changelog from conventional commits between two refs.",
     "gha_tier": 3,
     "wraps": null,
     "marketplace_url": "https://github.com/marketplace/actions/generic-conventional-changelog",
-    "gha_category": "conventional-commits-generators"
+    "gha_category": "conventional-commits-generators",
+    "stars": 8,
+    "archived": false,
+    "latest_version": "1.2.4",
+    "last_release_date": "2024-01-09"
   },
   {
     "id": "go-changelog-action",
@@ -730,13 +783,17 @@
     "name": "Keep-a-Changelog Action",
     "ecosystem": "github-action",
     "distribution": "github",
-    "package_id": "thomaseizinger/keep-a-changelog-action",
-    "repo": "https://github.com/thomaseizinger/keep-a-changelog-action",
+    "package_id": "release-flow/keep-a-changelog-action",
+    "repo": "https://github.com/release-flow/keep-a-changelog-action",
     "description": "Bump/query operations on Keep a Changelog + SemVer files.",
     "gha_tier": 3,
     "wraps": null,
     "marketplace_url": "https://github.com/marketplace/actions/keep-a-changelog-action",
-    "gha_category": "changelog-file-managers"
+    "gha_category": "changelog-file-managers",
+    "stars": 16,
+    "archived": false,
+    "latest_version": "3.2.0",
+    "last_release_date": "2026-11-26"
   },
   {
     "id": "python-semantic-release-action",
@@ -747,13 +804,15 @@
     "repo": "https://github.com/python-semantic-release/python-semantic-release",
     "description": "Python-oriented semantic-release: versioning, changelog, and release workflow.",
     "gha_tier": 2,
-    "wraps": "semantic-release",
+    "wraps": "python-semantic-release",
     "marketplace_url": "https://github.com/marketplace/actions/python-semantic-release",
     "gha_category": "full-release-automation",
     "stars": 1086,
     "archived": false,
     "latest_version": "10.7.0",
-    "last_release_date": "2026-09-22"
+    "last_release_date": "2026-09-22",
+    "reviewed": true,
+    "review_slug": "python-semantic-release"
   },
   {
     "id": "release-changelog-builder-action",
@@ -825,13 +884,17 @@
     "name": "Semantic Release Notes Generator",
     "ecosystem": "github-action",
     "distribution": "github",
-    "package_id": "Fresa/semantic-release-notes-generator",
-    "repo": "https://github.com/Fresa/semantic-release-notes-generator",
+    "package_id": "Fresa/release-notes-generator",
+    "repo": "https://github.com/Fresa/release-notes-generator",
     "description": "Thin wrapper around semantic-release/release-notes-generator.",
     "gha_tier": 2,
     "wraps": "semantic-release-release-notes-generator",
     "marketplace_url": "https://github.com/marketplace/actions/semantic-release-notes-generator",
-    "gha_category": "release-note-generators"
+    "gha_category": "release-note-generators",
+    "stars": 3,
+    "archived": false,
+    "latest_version": "4.0.0",
+    "last_release_date": "2026-03-26"
   },
   {
     "id": "tag-changelog",
@@ -910,13 +973,17 @@
     "name": "rtf42-conventional-changelog-action",
     "ecosystem": "github-action",
     "distribution": "github",
-    "package_id": "MultiTheFranky/rtf42-conventional-changelog-action",
-    "repo": "https://github.com/MultiTheFranky/rtf42-conventional-changelog-action",
+    "package_id": "MultiTheFranky/changelog-action",
+    "repo": "https://github.com/MultiTheFranky/changelog-action",
     "description": "Updates a changelog from conventional commits since the latest tag or a tag range.",
     "gha_tier": 3,
     "wraps": null,
     "marketplace_url": "https://github.com/marketplace/actions/rtf42-conventional-changelog-action",
-    "gha_category": "conventional-commits-generators"
+    "gha_category": "conventional-commits-generators",
+    "stars": 0,
+    "archived": false,
+    "latest_version": "0.0.4",
+    "last_release_date": "2024-04-10"
   },
   {
     "id": "go-changelog-generator",
@@ -1019,6 +1086,21 @@
       "gitea-release",
       "artifacts"
     ]
+  },
+  {
+    "id": "jreleaser",
+    "name": "JReleaser",
+    "ecosystem": "java",
+    "distribution": "github",
+    "package_id": "jreleaser/jreleaser",
+    "repo": "https://github.com/jreleaser/jreleaser",
+    "description": "Release automation for Java and other languages: notes, releases, signing, package managers and announcements.",
+    "latest_version": "1.27.0",
+    "last_release_date": "2026-10-31",
+    "stars": 1251,
+    "archived": false,
+    "reviewed": true,
+    "review_slug": "jreleaser"
   },
   {
     "id": "spotless-changelog",
@@ -1197,6 +1279,21 @@
     ]
   },
   {
+    "id": "bumpy",
+    "name": "Bumpy",
+    "ecosystem": "node",
+    "distribution": "npm",
+    "package_id": "@varlock/bumpy",
+    "repo": "https://github.com/dmno-dev/bumpy",
+    "description": "2026 alternative to Changesets with built-in CI commands and custom publish targets.",
+    "latest_version": "1.19.0",
+    "last_release_date": "2026-10-29",
+    "stars": 156,
+    "archived": false,
+    "reviewed": true,
+    "review_slug": "bumpy"
+  },
+  {
     "id": "changesets",
     "name": "Changesets",
     "ecosystem": "node",
@@ -1223,6 +1320,51 @@
     ]
   },
   {
+    "id": "lerna",
+    "name": "Lerna",
+    "ecosystem": "node",
+    "distribution": "npm",
+    "package_id": "lerna",
+    "repo": "https://github.com/lerna/lerna",
+    "description": "The original JavaScript monorepo versioning and publishing tool.",
+    "latest_version": "10.1.3",
+    "last_release_date": "2026-11-19",
+    "stars": 36020,
+    "archived": false,
+    "reviewed": true,
+    "review_slug": "lerna"
+  },
+  {
+    "id": "nx-release",
+    "name": "Nx Release",
+    "ecosystem": "node",
+    "distribution": "npm",
+    "package_id": "nx",
+    "repo": "https://github.com/nrwl/nx",
+    "description": "Versioning, changelogs and publishing built into the Nx monorepo platform.",
+    "latest_version": "24.2.1",
+    "last_release_date": "2026-12-23",
+    "stars": 29536,
+    "archived": false,
+    "reviewed": true,
+    "review_slug": "nx-release"
+  },
+  {
+    "id": "intuit-auto",
+    "name": "auto (Intuit)",
+    "ecosystem": "node",
+    "distribution": "npm",
+    "package_id": "auto",
+    "repo": "https://github.com/intuit/auto",
+    "description": "Release tool that picks versions from GitHub pull request labels instead of commit messages.",
+    "latest_version": "11.3.6",
+    "last_release_date": "2025-11-14",
+    "stars": 2498,
+    "archived": false,
+    "reviewed": true,
+    "review_slug": "intuit-auto"
+  },
+  {
     "id": "auto-changelog",
     "name": "auto-changelog",
     "ecosystem": "node",
@@ -1246,6 +1388,51 @@
       "templates",
       "backfill"
     ]
+  },
+  {
+    "id": "bumpp",
+    "name": "bumpp",
+    "ecosystem": "node",
+    "distribution": "npm",
+    "package_id": "bumpp",
+    "repo": "https://github.com/made-in-common/bumpp",
+    "description": "Interactive version bumper that commits, tags and pushes; pairs with a separate changelog tool.",
+    "latest_version": "12.3.0",
+    "last_release_date": "2026-09-03",
+    "stars": 970,
+    "archived": false,
+    "reviewed": true,
+    "review_slug": "bumpp"
+  },
+  {
+    "id": "changelog-bot",
+    "name": "changelog-bot",
+    "ecosystem": "node",
+    "distribution": "npm",
+    "package_id": "@nyaomaru/changelog-bot",
+    "repo": "https://github.com/necoz-oss/changelog-bot",
+    "description": "Changelog generator with optional AI that opens a pull request for review.",
+    "latest_version": "0.14.1",
+    "last_release_date": "2026-12-22",
+    "stars": 54,
+    "archived": false,
+    "reviewed": true,
+    "review_slug": "ai-release-notes-tools"
+  },
+  {
+    "id": "changelogen",
+    "name": "changelogen",
+    "ecosystem": "node",
+    "distribution": "npm",
+    "package_id": "changelogen",
+    "repo": "https://github.com/unjs/changelogen",
+    "description": "Changelog generator from UnJS that reads Conventional Commits and can sync GitHub releases.",
+    "latest_version": "0.6.2",
+    "last_release_date": "2025-07-06",
+    "stars": 1262,
+    "archived": false,
+    "reviewed": true,
+    "review_slug": "changelogen"
   },
   {
     "id": "changelogithub",
@@ -1465,6 +1652,36 @@
     ]
   },
   {
+    "id": "php-conventional-changelog",
+    "name": "php-conventional-changelog",
+    "ecosystem": "php",
+    "distribution": "packagist",
+    "package_id": "marcocesarato/php-conventional-changelog",
+    "repo": "https://github.com/marcocesarato/php-conventional-changelog",
+    "description": "Composer package that generates a changelog from Conventional Commits, updates composer.json and tags.",
+    "latest_version": "1.20.0",
+    "last_release_date": "2026-12-04",
+    "stars": 252,
+    "archived": false,
+    "reviewed": true,
+    "review_slug": "php-conventional-changelog"
+  },
+  {
+    "id": "commitizen",
+    "name": "Commitizen",
+    "ecosystem": "python",
+    "distribution": "pypi",
+    "package_id": "commitizen",
+    "repo": "https://github.com/commitizen-tools/commitizen",
+    "description": "CLI that enforces Conventional Commits, bumps the version, and writes the changelog.",
+    "latest_version": "4.21.1",
+    "last_release_date": "2026-12-23",
+    "stars": 3563,
+    "archived": false,
+    "reviewed": true,
+    "review_slug": "commitizen"
+  },
+  {
     "id": "keepachangelog-python",
     "name": "keepachangelog",
     "ecosystem": "python",
@@ -1545,6 +1762,21 @@
       "keep-a-changelog",
       "fragments"
     ]
+  },
+  {
+    "id": "python-semantic-release",
+    "name": "python-semantic-release",
+    "ecosystem": "python",
+    "distribution": "pypi",
+    "package_id": "python-semantic-release",
+    "repo": "https://github.com/python-semantic-release/python-semantic-release",
+    "description": "Fully automated versioning, changelog and releases for Python projects, driven by commit messages.",
+    "latest_version": "10.7.0",
+    "last_release_date": "2026-09-22",
+    "stars": 1086,
+    "archived": false,
+    "reviewed": true,
+    "review_slug": "python-semantic-release"
   },
   {
     "id": "reno",
@@ -1741,6 +1973,21 @@
     "archived": false,
     "reviewed": true,
     "review_slug": "changelog-rs"
+  },
+  {
+    "id": "cocogitto",
+    "name": "cocogitto",
+    "ecosystem": "rust",
+    "distribution": "crates.io",
+    "package_id": "cocogitto",
+    "repo": "https://github.com/cocogitto/cocogitto",
+    "description": "Conventional Commits toolbox that checks commits, bumps versions and generates changelogs for any language.",
+    "latest_version": "7.0.0",
+    "last_release_date": "2026-03-04",
+    "stars": 1248,
+    "archived": false,
+    "reviewed": true,
+    "review_slug": "cocogitto"
   },
   {
     "name": "git-cliff",

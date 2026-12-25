@@ -23,7 +23,7 @@ dump_changelog() {
 SCENARIO=/work/scenario
 
 cd /work/app
-git init -q
+git init -q -b main
 git config user.name  "Experiment Bot"
 git config user.email "bot@example.invalid"
 git config commit.gpgsign false
@@ -41,7 +41,10 @@ dump_changelog
 
 # ---- STAGE 2: initialize changesets -----------------------------------------
 banner "STAGE 2: changeset init — set up .changeset/ config"
-changeset init 2>&1 || echo "(init output above)"
+# v3 made init interactive, so without a TTY we record that and write the config by hand.
+changeset init </dev/null 2>&1 || echo "(exit $?)"
+mkdir -p .changeset
+echo '{ "changelog": "@changesets/cli/changelog", "commit": false, "access": "public", "baseBranch": "main" }' > .changeset/config.json
 git add -A && git commit -q -m "chore: initialize changesets"
 echo "--- .changeset/config.json ---"
 cat .changeset/config.json
@@ -86,7 +89,32 @@ dump_changelog
 
 # ---- BONUS: show changeset status after release -----------------------------
 banner "BONUS: changeset status after all releases"
-changeset status 2>&1 || echo "(no pending changesets)"
+changeset status 2>&1 || echo "(exit $?)"
+echo "--- changeset version with nothing pending ---"
+changeset version 2>&1 || echo "(exit $?)"
+echo "--- changeset version --allow-no-changes ---"
+changeset version --allow-no-changes 2>&1 || echo "(exit $?)"
+
+# ---- MONOREPO: non-interactive add, peer/dependent bumps ----------------------
+banner "MONOREPO: changeset add --minor, dependent bumps, publish-plan"
+mkdir -p /work/mono/packages/core /work/mono/packages/cli /work/mono/packages/plugin && cd /work/mono
+echo '{ "name": "mono", "private": true, "workspaces": ["packages/*"] }' > package.json
+echo '{ "name": "@tipcalc/core", "version": "1.0.0" }' > packages/core/package.json
+echo '{ "name": "@tipcalc/cli", "version": "1.0.0", "dependencies": { "@tipcalc/core": "^1.0.0" } }' > packages/cli/package.json
+echo '{ "name": "@tipcalc/plugin", "version": "1.0.0", "peerDependencies": { "@tipcalc/core": "^1.0.0" } }' > packages/plugin/package.json
+npm install --no-audit --no-fund >/dev/null 2>&1 || true
+echo node_modules > .gitignore
+mkdir .changeset && cp /work/app/.changeset/config.json .changeset/ 2>/dev/null || echo '{ "baseBranch": "main", "access": "public" }' > .changeset/config.json
+git init -q -b main && git config user.name x && git config user.email x@example.invalid
+git add -A && git commit -q -m init
+changeset add --major @tipcalc/core --message "Split the bill by per-person weight." 2>&1 || echo "(exit $?)"
+cat .changeset/*.md
+changeset status 2>&1 || echo "(exit $?)"
+changeset version 2>&1 || echo "(exit $?)"
+grep -H version packages/*/package.json; grep -H 'tipcalc/core"' packages/cli/package.json packages/plugin/package.json
+cat packages/plugin/CHANGELOG.md
+changeset publish-plan 2>&1 | head -30 || true
+cd /work/app
 
 # ---- artifacts --------------------------------------------------------------
 banner "DONE — copying artifacts to out/"

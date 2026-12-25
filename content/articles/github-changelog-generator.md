@@ -5,7 +5,7 @@ Ecosystem: Ruby
 Tags: backfill, github-integration, keep-a-changelog, ruby, ruby-gem-cli
 Tool_URL: https://rubygems.org/gems/github_changelog_generator
 Tool_Version: 1.18.0
-Tool_Status: unmaintained
+Tool_Status: active
 Summary: Ruby CLI/gem that generates CHANGELOG.md from GitHub tags, issues, labels, and merged pull requests.
 
 
@@ -75,7 +75,7 @@ For new GitHub projects, compare it with GitHub generated release notes, Release
 - Appears actively maintained.
 - Repository: <a href="https://github.com/github-changelog-generator/github-changelog-generator" target="_blank" rel="noopener noreferrer">https://github.com/github-changelog-generator/github-changelog-generator</a>
 
-The site marks the tool as unmaintained, but the captured release metadata shows a recent gem release. Verify repository activity before treating it as abandoned or current.
+Releases resumed in 2026 and were still shipping in December, so older advice that the tool is abandoned no longer applies.
 
 ## Verdict
 

@@ -1,0 +1,5 @@
+{
+  "name": "tipcalc-monorepo",
+  "private": true,
+  "workspaces": ["packages/*"]
+}

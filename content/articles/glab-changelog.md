@@ -79,7 +79,7 @@ It is not a general-purpose changelog generator for GitHub, Bitbucket, or local-
 - Latest version: **unknown**
 - Last release: **unknown**
 - Appears actively maintained.
-- Repository: <a href="https://github.com/gitlab-org/cli" target="_blank" rel="noopener noreferrer">https://github.com/gitlab-org/cli</a>
+- Repository: <a href="https://gitlab.com/gitlab-org/cli" target="_blank" rel="noopener noreferrer">https://gitlab.com/gitlab-org/cli</a>
 
 The command is part of the official GitLab CLI, so its health is tied to `glab` and GitLab's changelog API.
 

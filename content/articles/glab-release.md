@@ -71,7 +71,7 @@ It is irrelevant for GitHub Releases and does not maintain a committed `CHANGELO
 - Latest version: **unknown**
 - Last release: **unknown**
 - Appears actively maintained.
-- Repository: <a href="https://github.com/gitlab-org/cli" target="_blank" rel="noopener noreferrer">https://github.com/gitlab-org/cli</a>
+- Repository: <a href="https://gitlab.com/gitlab-org/cli" target="_blank" rel="noopener noreferrer">https://gitlab.com/gitlab-org/cli</a>
 
 `glab release` is part of the official GitLab CLI and should be treated as the current GitLab release command surface.
 

@@ -38,6 +38,7 @@ ECOSYSTEM_LABELS = {
     "java": "Java",
     "ruby": "Ruby",
     "dotnet": "NuGet",
+    "php": "PHP",
     "cpp": "C++",
     "c": "C",
     "cross": "Cross-ecosystem",
@@ -68,6 +69,7 @@ DIST_URLS = {
     "rubygems": "https://rubygems.org/gems/{id}",
     "nuget": "https://www.nuget.org/packages/{id}/",
     "maven": "https://search.maven.org/artifact/{id}",
+    "packagist": "https://packagist.org/packages/{id}",
     "github": "https://github.com/{id}",
 }
 
@@ -406,8 +408,11 @@ def generate_ecosystem_page(
     names = [t["name"] for t in grouped_reviewed["recommended"]]
     names += [t["name"] for t in grouped_reviewed["situational"]]
     examples = ", ".join(names[:3])
-    summary = f"Compare {len(eco_tools)} changelog and release management tools for {label}"
-    summary += f", including {examples}." if examples else "."
+    if len(eco_tools) == 1:
+        summary = f"Changelog and release management for {label}: review of {examples or eco_tools[0]['name']}."
+    else:
+        summary = f"Compare {len(eco_tools)} changelog and release management tools for {label}"
+        summary += f", including {examples}." if examples else "."
 
     return f"""Title: {label} Changelog and Release Tools
 Date: 2026-05-31

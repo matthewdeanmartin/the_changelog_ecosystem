@@ -18,11 +18,14 @@ graph TD
     Fragments --> FragEcosystem{Ecosystem?}
     FragEcosystem -->|Python| PyFrag[Towncrier, Scriv, Reno]
     FragEcosystem -->|Node| NodeFrag[Changesets]
-    FragEcosystem -->|Go/Cross| GoFrag[Changie]
+    FragEcosystem -->|Go/Cross| GoFrag[Changie, Knope, Sampo]
 
     ConvTools --> ConvEcosystem{Ecosystem?}
     ConvEcosystem -->|Rust/Cross| RustConv[git-cliff, release-plz]
     ConvEcosystem -->|Node| NodeConv[semantic-release, release-it]
+    ConvEcosystem -->|Python| PyConv[Commitizen, python-semantic-release]
+    ConvEcosystem -->|Java| JavaConv[JReleaser]
+    ConvEcosystem -->|PHP| PhpConv[php-conventional-changelog]
     ConvEcosystem -->|Go| GoConv[goreleaser]
     ConvEcosystem -->|.NET| DotNetConv[versionize, dotnet-releaser]
 

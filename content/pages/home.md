@@ -4,7 +4,7 @@ url:
 Date: 2026-05-31
 Slug: home
 sortorder: 1
-Summary: Reviews of changelog and release-notes tools for Python, Node, Rust, Go, Java, Ruby and .NET. Compare git-cliff, semantic-release, towncrier and more.
+Summary: Reviews of changelog and release-notes tools for Python, Node, Rust, Go, Java, Ruby, .NET and PHP. Compare git-cliff, semantic-release, towncrier and more.
 
 ## What Is This?
 
@@ -27,6 +27,7 @@ If a tool helps you write, generate, validate, or publish changelogs or release 
 | Java | Maven Central |
 | Ruby | RubyGems |
 | .NET / C# | NuGet |
+| PHP | Packagist |
 
 ## How Reviews Work
 

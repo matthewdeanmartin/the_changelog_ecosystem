@@ -33,7 +33,15 @@ const tools = [
     { name: "github-changelog-generator", ecosystem: ["ruby", "cross"], method: "commits-generic", orchestrator: false, desc: "Generates changelogs from GitHub issues, PRs, and tags." },
     { name: "versionize", ecosystem: ["dotnet"], method: "commits-conv", orchestrator: true, desc: "Conventional commits and changelog management for .NET projects." },
     { name: "dotnet-releaser", ecosystem: ["dotnet"], method: "commits-conv", orchestrator: true, desc: "All-in-one release CLI for .NET projects." },
-    { name: "commit-and-tag-version", ecosystem: ["node"], method: "commits-conv", orchestrator: true, desc: "Automate versioning and CHANGELOG generation. A maintained fork of standard-version." }
+    { name: "commit-and-tag-version", ecosystem: ["node"], method: "commits-conv", orchestrator: true, desc: "Automate versioning and CHANGELOG generation. A maintained fork of standard-version." },
+    { name: "commitizen", ecosystem: ["python"], method: "commits-conv", orchestrator: false, desc: "Checks commit messages, bumps the version and writes the changelog. Publishing is up to you." },
+    { name: "python-semantic-release", ecosystem: ["python"], method: "commits-conv", orchestrator: true, desc: "Fully automated Python releases from commit messages, designed for CI." },
+    { name: "nx-release", ecosystem: ["node"], method: "commits-conv", orchestrator: true, desc: "Versioning, changelogs and publishing for Nx monorepos." },
+    { name: "changelogen", ecosystem: ["node"], method: "commits-conv", orchestrator: false, desc: "Attractive changelogs for npm packages with no configuration." },
+    { name: "cocogitto", ecosystem: ["rust", "cross"], method: "commits-conv", orchestrator: false, desc: "Checks commits, bumps versions and writes changelogs in any language." },
+    { name: "jreleaser", ecosystem: ["java"], method: "commits-conv", orchestrator: true, desc: "Release notes, package managers and announcements for Java and beyond." },
+    { name: "php-conventional-changelog", ecosystem: ["php"], method: "commits-conv", orchestrator: false, desc: "Composer package that writes a changelog, updates composer.json and tags." },
+    { name: "sampo", ecosystem: ["cross"], method: "fragments", orchestrator: true, desc: "Changesets-style releases for repositories that mix languages." }
 ];
 
 let state = {
@@ -51,6 +59,8 @@ const questions = [
             { label: "Rust", value: "rust" },
             { label: "Go", value: "go" },
             { label: ".NET", value: "dotnet" },
+            { label: "Java", value: "java" },
+            { label: "PHP", value: "php" },
             { label: "Other / Cross-platform", value: "cross" }
         ]
     },

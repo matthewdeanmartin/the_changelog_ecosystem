@@ -1,4 +1,4 @@
-FROM node:20-slim
+FROM node:24-slim
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends git make ca-certificates \
@@ -6,7 +6,7 @@ RUN apt-get update \
 
 WORKDIR /work
 
-RUN npm install -g @changesets/cli@2.27.12
+RUN npm install -g @changesets/cli@3.2.0
 
 COPY app/ ./app/
 COPY scenario/ ./scenario/

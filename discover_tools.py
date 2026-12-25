@@ -41,11 +41,20 @@ GITHUB_TOPICS = [
 
 def _session() -> requests.Session:
     s = requests.Session()
-    token = os.environ.get("GITHUB_TOKEN", "")
-    if token:
-        s.headers["Authorization"] = f"Bearer {token}"
     s.headers["User-Agent"] = "the-changelog-ecosystem/1.0 (https://github.com/matthewdeanmartin)"
     return s
+
+
+def _github_headers() -> dict[str, str]:
+    """Headers for api.github.com only; the token must never reach other hosts."""
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+    token = os.environ.get("GITHUB_TOKEN", "")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    return headers
 
 
 # ── Per-registry discovery ─────────────────────────────────────────────────────
@@ -260,7 +269,7 @@ def discover_github_topics(session: requests.Session) -> list[dict]:
                 "sort": "stars",
                 "per_page": 30,
             },
-            headers={"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"},
+            headers=_github_headers(),
             session=session,
         )
         if not data:
