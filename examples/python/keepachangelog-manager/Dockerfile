@@ -10,7 +10,7 @@ WORKDIR /work
 
 # --- install the tool under review -------------------------------------------
 # The fork is published on PyPI as keepachangelog-manager-fork.
-RUN pip install --no-cache-dir "keepachangelog-manager-fork==5.2.0"
+RUN pip install --no-cache-dir "keepachangelog-manager-fork==6.13.0"
 # -----------------------------------------------------------------------------
 
 COPY app/ ./app/

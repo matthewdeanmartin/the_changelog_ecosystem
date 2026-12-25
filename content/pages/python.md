@@ -1,11 +1,11 @@
-Title: Python Tools
+Title: Python Changelog and Release Tools
 Date: 2026-05-31
 Slug: python
 sortorder: 10
-Summary: Changelog and release management tools for Python.
+Summary: Compare 6 changelog and release management tools for Python, including keepachangelog-manager-fork, scriv, towncrier.
 
 ## Recommended (3)
-- **[keepachangelog-manager-fork](../reviews/keepachangelog-manager/)** — Keep a Changelog workflow CLI with task staging, fragments, backfill, validation/autofix, release automation, and GUI support.
+- **[keepachangelog-manager-fork](../reviews/keepachangelog-manager/)** — Keep a Changelog CLI (kaclm) for editing, validating and releasing CHANGELOG.md, with tasks, fragments, backfill, monorepo components, GitHub/GitLab releases and a GUI.
 - **[scriv](../reviews/scriv/)** — Changelog management CLI that creates and aggregates changelog fragments into a project changelog.
 - **[towncrier](../reviews/towncrier/)** — Building newsfiles for your project via news fragments
 ## Situational (3)

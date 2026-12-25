@@ -5,6 +5,6 @@
   <url><loc>{{ SITEURL }}/{{ page.url | e }}</loc></url>
 {%- endfor %}
 {%- for article in articles | sort(attribute="url") %}
-  <url><loc>{{ SITEURL }}/{{ article.url | e }}</loc></url>
+  <url><loc>{{ SITEURL }}/{{ article.url | e }}</loc><lastmod>{{ (article.modified or article.date).strftime("%Y-%m-%d") }}</lastmod></url>
 {%- endfor %}
 </urlset>

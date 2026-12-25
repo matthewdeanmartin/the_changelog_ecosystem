@@ -81,9 +81,9 @@ It is less compelling for applications that only need binary artifacts and GitHu
 
 ## Maintenance Status
 
-- Latest version: **0.3.158**
-- Last release: **2026-05-10**
-- GitHub stars: **1,379**
+- Latest version: **0.5.0**
+- Last release: **2026-12-03**
+- GitHub stars: **1,543**
 - Appears actively maintained.
 - Repository: <a href="https://github.com/release-plz/release-plz" target="_blank" rel="noopener noreferrer">https://github.com/release-plz/release-plz</a>
 

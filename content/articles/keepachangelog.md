@@ -70,7 +70,7 @@ It does not replace Towncrier, Scriv, or Reno for teams that need contributor fr
 
 - Latest version: **2.0.0**
 - Last release: **2024-06-14**
-- GitHub stars: **51**
+- GitHub stars: **52**
 - Appears actively maintained.
 - Repository: <a href="https://github.com/Colin-b/keepachangelog" target="_blank" rel="noopener noreferrer">https://github.com/Colin-b/keepachangelog</a>
 

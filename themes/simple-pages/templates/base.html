@@ -4,6 +4,39 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{% block title %}{{ SITENAME | e }}{% endblock %}</title>
+    {#- Search/social metadata. One description and one canonical URL per page. #}
+    {%- set entry = article if article is defined else page if page is defined else none %}
+    {%- if entry %}
+    {%- set meta_title = entry.seo_title or entry.title %}
+    {%- set meta_description = entry.seo_description or entry.summary %}
+    {%- set meta_path = entry.url %}
+    {%- elif tag is defined %}
+    {%- set meta_title = "Changelog tools and guides tagged " ~ tag %}
+    {%- set meta_description = "Changelog and release-management tools and guides tagged " ~ tag ~ "." %}
+    {%- set meta_path = tag.url %}
+    {%- else %}
+    {%- set meta_title = "Browse changelog tools by tag" %}
+    {%- set meta_description = "Browse changelog and release-management tool reviews by capability, standard, or ecosystem." %}
+    {%- set meta_path = "tags/" %}
+    {%- endif %}
+    {%- set meta_description = meta_description | striptags | e %}
+    <meta name="description" content="{{ meta_description }}" />
+    {%- if tag is defined and not entry and articles | count < 3 %}
+    <meta name="robots" content="noindex, follow" />
+    {%- endif %}
+    {%- if SITEURL %}
+    <link rel="canonical" href="{{ SITEURL }}/{{ meta_path }}" />
+    <meta property="og:url" content="{{ SITEURL }}/{{ meta_path }}" />
+    {%- endif %}
+    <meta property="og:site_name" content="{{ SITENAME | e }}" />
+    <meta property="og:type" content="{{ 'article' if article is defined else 'website' }}" />
+    <meta property="og:title" content="{{ meta_title | striptags | e }}" />
+    <meta property="og:description" content="{{ meta_description }}" />
+    <meta name="twitter:card" content="summary" />
+    {%- if FEED_ALL_ATOM %}
+    <link rel="alternate" type="application/atom+xml" title="{{ SITENAME | e }}" href="{{ SITEURL }}/{{ FEED_ALL_ATOM }}" />
+    {%- endif %}
+    {% block structured_data %}{% endblock %}
     <link rel="stylesheet" href="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/css/style.css" />
 </head>
 <body>

@@ -1,8 +1,8 @@
-Title: GitHub Actions
+Title: GitHub Actions for Changelogs and Release Notes
 Date: 2026-07-01
 Slug: github-actions
 sortorder: 8
-Summary: Changelog and release-note GitHub Actions, grouped by what they do.
+Summary: 33 GitHub Actions for changelogs and release notes, grouped by what they do: changelog editing, note generation, Conventional Commits and full releases.
 
 ## About This Page
 
@@ -28,16 +28,16 @@ for completeness. Inclusion here is **not** an endorsement.
 
 ## Release-note generators
 
-- **[Release Changelog Builder](../reviews/release-changelog-builder-action/)** — Builds highly customizable release notes / changelog text from GitHub PR and commit data. (861⭐ · [Marketplace](https://github.com/marketplace/actions/release-changelog-builder))
-- **[Release Drafter](../reviews/release-drafter/)** — GitHub Action that keeps a draft release updated as PRs merge, grouping release notes by labels and rules. (3,879⭐ · [Marketplace](https://github.com/marketplace/actions/release-drafter))
+- **[Release Changelog Builder](../reviews/release-changelog-builder-action/)** — Builds highly customizable release notes / changelog text from GitHub PR and commit data. (873⭐ · [Marketplace](https://github.com/marketplace/actions/release-changelog-builder))
+- **[Release Drafter](../reviews/release-drafter/)** — GitHub Action that keeps a draft release updated as PRs merge, grouping release notes by labels and rules. (3,963⭐ · [Marketplace](https://github.com/marketplace/actions/release-drafter))
 - **Semantic Release Notes Generator** — Thin wrapper around semantic-release/release-notes-generator; wraps [semantic-release-release-notes-generator](../reviews/semantic-release-release-notes-generator/) ([Marketplace](https://github.com/marketplace/actions/semantic-release-notes-generator))
 - Release notes generator (milestone) — Generates release notes when a milestone is closed. ([Marketplace](https://github.com/marketplace/actions/release-notes-generator))
 - release-notes-action — Generates release notes like GitHub's release publish panel using the GitHub API. ([Marketplace](https://github.com/marketplace/actions/release-notes-action))
 
 ## Conventional Commits generators
 
-- **[Conventional Changelog Action](../reviews/conventional-changelog-action/)** — Bumps version, tags the commit, and generates a changelog from Conventional Commits. (339⭐ · [Marketplace](https://github.com/marketplace/actions/conventional-changelog-action))
-- **[release-please](../reviews/release-please/)** — Google release automation that parses Conventional Commits, opens release PRs, updates changelogs, bumps versions, and creates GitHub releases. (2,415⭐ · [Marketplace](https://github.com/marketplace/actions/release-please-action))
+- **[Conventional Changelog Action](../reviews/conventional-changelog-action/)** — Bumps version, tags the commit, and generates a changelog from Conventional Commits. (343⭐ · [Marketplace](https://github.com/marketplace/actions/conventional-changelog-action))
+- **[release-please](../reviews/release-please/)** — Google release automation that parses Conventional Commits, opens release PRs, updates changelogs, bumps versions, and creates GitHub releases. (2,586⭐ · [Marketplace](https://github.com/marketplace/actions/release-please-action))
 - **Generate changelog with git-chglog** — Uses git-chglog to create CHANGELOG.md from SemVer tags and Conventional Commits; wraps [git-chglog](../reviews/git-chglog/) (4⭐ · [Marketplace](https://github.com/marketplace/actions/generate-changelog-with-git-chglog))
 - Auto-generate CHANGELOG — Generates CHANGELOG.md from Conventional Commits; can update a branch or open a PR. ([Marketplace](https://github.com/marketplace/actions/auto-generate-changelog))
 - Chalogen — CHANGELOG.md generator from commits and tags with Conventional Commits support. ([Marketplace](https://github.com/marketplace/actions/chalogen))
@@ -51,13 +51,13 @@ for completeness. Inclusion here is **not** an endorsement.
 
 ## Full release automation
 
-- **[Action For Semantic Release](../reviews/semantic-release-action/)** — Runs semantic-release in a workflow; the common entry point for the semantic-release engine. (693⭐ · [Marketplace](https://github.com/marketplace/actions/action-for-semantic-release))
-- **go-semantic-release** — Go implementation of semantic-release with optional changelog file output; wraps [semantic-release](../reviews/semantic-release/) (44⭐ · [Marketplace](https://github.com/marketplace/actions/go-semantic-release))
-- **Python Semantic Release** — Python-oriented semantic-release: versioning, changelog, and release workflow; wraps [semantic-release](../reviews/semantic-release/) (1,039⭐ · [Marketplace](https://github.com/marketplace/actions/python-semantic-release))
+- **[Action For Semantic Release](../reviews/semantic-release-action/)** — Runs semantic-release in a workflow; the common entry point for the semantic-release engine. (706⭐ · [Marketplace](https://github.com/marketplace/actions/action-for-semantic-release))
+- **go-semantic-release** — Go implementation of semantic-release with optional changelog file output; wraps [semantic-release](../reviews/semantic-release/) (43⭐ · [Marketplace](https://github.com/marketplace/actions/go-semantic-release))
+- **Python Semantic Release** — Python-oriented semantic-release: versioning, changelog, and release workflow; wraps [semantic-release](../reviews/semantic-release/) (1,086⭐ · [Marketplace](https://github.com/marketplace/actions/python-semantic-release))
 
 ## Changesets ecosystem
 
-- **[Changesets Action](../reviews/changesets-action/)** — Standard Changesets workflow: version packages, edit changelogs, and publish. (1,040⭐ · [Marketplace](https://github.com/marketplace/actions/changeset-action))
+- **[Changesets Action](../reviews/changesets-action/)** — Standard Changesets workflow: version packages, edit changelogs, and publish. (1,093⭐ · [Marketplace](https://github.com/marketplace/actions/changeset-action))
 - **Changeset Github Release** — Creates GitHub releases from the CHANGELOG.md generated by Changesets; wraps [changesets-changelog-github](../reviews/changesets-changelog-github/) ([Marketplace](https://github.com/marketplace/actions/changeset-github-release))
 - **ChangesetsDependencies** — Automates Changeset creation based on dependency changes; wraps [changesets](../reviews/changesets/) (27⭐ · [Marketplace](https://github.com/marketplace/actions/changesetsdependencies))
 - Changesets-GH — Runs Changesets version/publish; the version command edits changelogs and deletes changesets. ([Marketplace](https://github.com/marketplace/actions/changesets-gh))

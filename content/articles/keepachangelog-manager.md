@@ -1,180 +1,184 @@
 Title: keepachangelog-manager-fork
+Seo_Title: keepachangelog-manager-fork (kaclm) review
+Seo_Description: Review of keepachangelog-manager-fork 6.13.0 (kaclm), a Python CLI to edit, validate and release Keep a Changelog files. Real output, limits and alternatives.
 Date: 2026-06-02
+Modified: 2026-12-25
 Slug: keepachangelog-manager
 Ecosystem: Python
 Tags: keep-a-changelog, python, python-cli, validation, release-notes, github-integration, ci-cd, multi-component, hands-on
 Tool_URL: https://pypi.org/project/keepachangelog-manager-fork/
-Tool_Version: 5.2.0
+Tool_Version: 6.13.0
 Tool_Status: active
 Experiment: examples/python/keepachangelog-manager/
-Summary: Actively maintained Keep a Changelog workflow CLI with task staging, fragments, backfill, validation/autofix, release automation, and a GUI — especially strong for KAC-native maintainer workflows.
+Summary: Keep a Changelog workflow CLI (`kaclm`) for editing, validating and releasing CHANGELOG.md, with tasks, fragments, history backfill, monorepo components, GitHub/GitLab releases and a desktop GUI.
 
-
+**Disclosure:** the author of this site maintains `keepachangelog-manager-fork`. This is a review of our own tool, so weigh the verdict accordingly. The output below comes from a [reproducible experiment](https://github.com/matthewdeanmartin/the_changelog_ecosystem/tree/main/examples/python/keepachangelog-manager), and the limitations and alternatives are listed so you can check our reasoning.
 
 ## Overview
 
-`keepachangelog-manager-fork` is the maintained fork of `keepachangelog-manager`, a Python CLI for teams that want a full workflow around a Keep a Changelog-style `CHANGELOG.md`. It covers creation, editing, validation, release promotion, version calculation, task staging, fragment collection, backfill, and release publishing.
+`keepachangelog-manager-fork` is a Python command-line tool for projects that keep a hand-written `CHANGELOG.md` in [Keep a Changelog]({filename}keep-a-changelog.md) format. The command is `kaclm`. It adds entries to `[Unreleased]`, validates the file, works out the next version, turns `[Unreleased]` into a dated release, and publishes the result as a GitHub or GitLab release.
 
-This distinction matters: the original `tomtom-international/keepachangelog-manager` project is archived and unsupported, and should be treated as **not recommended** for new use. The maintained fork lives at `matthewdeanmartin/keepachangelog-manager`, is published on PyPI as `keepachangelog-manager-fork`, and has continued feature work focused on usability and release automation.
-
-The fork is more workflow-oriented than the `keepachangelog` library and more capable than the archived upstream package. It is aimed at maintainers who want a KAC-native workflow tool rather than just a parser or a commit-to-markdown generator.
-
-A reproducible hands-on experiment for this tool lives in [`examples/python/keepachangelog-manager/`](https://github.com/matthewdeanmartin/the_changelog_ecosystem/tree/main/examples/python/keepachangelog-manager). The real output shown later in this article comes from that run.
+It is the maintained fork of `keepachangelog-manager`. The original [`tomtom-international/keepachangelog-manager`](https://github.com/tomtom-international/keepachangelog-manager) is archived. On PyPI, install the package whose name ends in `-fork`.
 
 ## Installation
 
 ```bash
+uv tool install keepachangelog-manager-fork
+# or
 pip install keepachangelog-manager-fork
-# or with uv:
-uv add keepachangelog-manager-fork
 ```
 
-The CLI entry point is `changelogmanager`.
+Version 6.13.0 needs Python 3.11 or newer. Two equivalent commands are installed: `kaclm` and the longer `changelogmanager`. The older `keepachangelog-manager` and `kacl-gui` commands are deprecated. `kacl-cli` belongs to a different project, [python-kacl]({filename}python-kacl.md).
 
 ## What It Does
 
-- Creates and validates Keep a Changelog files, including `validate --fix` for safe structural cleanup.
-- Adds, edits, lists, and removes `[Unreleased]` entries under the standard KAC change types.
-- Computes future versions for SemVer, PEP 440, and CalVer projects, then promotes `[Unreleased]` into a dated release.
-- Syncs version strings outside the changelog with `release --bump-versions`.
-- Stages future release notes in `TASKS.md`, `changelog.d/`, or richer `tickets/` fragments, then promotes them into `[Unreleased]`.
-- Backfills changelog history from local tags and commits, GitHub Releases, merged GitHub PRs, and PyPI history.
-- Exports changelog content to JSON and HTML.
-- Includes GitHub and GitLab release automation commands plus a Tkinter GUI for editing, backfill, release, and batch component workflows.
+| Job | Commands |
+|-----|----------|
+| Edit `[Unreleased]` | `create`, `add`, `edit`, `remove` |
+| Check and repair the file | `validate`, `validate --fix`, `validate --strict` |
+| Stage work before it is released | `tasks` (`TASKS.md` or `tickets/`), `fragments` |
+| Reconstruct history | `backfill` from tags, commits, GitHub releases, GitHub PRs or PyPI; `from-commits` |
+| Version and release | `version`, `release --bump-versions` |
+| Automate releases in CI | `release-bump`, `release-verify`, `release-rollback` |
+| Publish | `github-release`, `github-pr`, `gitlab-release` |
+| Manage several packages | `components`, `--component` |
+| Export | `to-json`, `to-html` |
+| Edit without the terminal | `gui` (Tkinter) |
 
-## Configuration
+Versions can follow SemVer, PEP 440, CalVer, or no scheme at all.
 
-The default workflow can operate on a single `CHANGELOG.md` with command-line options such as `--input-file`. For repositories with multiple components, the project can define config in `changelogmanager.toml` or `pyproject.toml`, select a component at runtime, and give each component its own changelog, tasks file, and fragment defaults.
-
-```toml
-[[components]]
-name = "service"
-changelog = "service/CHANGELOG.md"
-
-[[components]]
-name = "client"
-changelog = "client/CHANGELOG.md"
-tasks_file = "client/TASKS.md"
-```
+## Quick Start
 
 ```bash
-changelogmanager --config changelogmanager.toml --component client validate
-changelogmanager --input-file CHANGELOG.md release --override-version 1.4.0 --yes
+kaclm create
+kaclm add --change-type added --message "Support dark mode"
+kaclm validate
+kaclm version --reference future        # preview the next version
+kaclm release --bump-versions --dry-run
+kaclm release --bump-versions --yes
 ```
 
-First-run setup is low for a single changelog and moderate for multi-component repositories. The command surface is larger than a tiny parser library, but it is explicit and scriptable, which makes the tool straightforward to wire into CI, pre-commit, or a local maintainer workflow.
+`--bump-versions` updates the version in `pyproject.toml` and Python source files as part of the release.
 
-## Output Quality
+## Monorepos and Non-Python Packages
 
-The output remains standard Keep a Changelog Markdown rather than a generated commit digest. That is the point: this tool treats the changelog as a first-class maintained artifact. The current codebase also adds repair-oriented validation, structured task/fragment promotion, and JSON/HTML export, so it can support both human-maintained prose and automation around that prose.
+A single changelog needs no configuration. For several packages, declare components in `changelogmanager.toml` (or under `[tool.changelogmanager]` in `pyproject.toml`). Each has its own changelog, tasks, version files and tag names:
 
-## Ecosystem Fit
+```toml
+[versioning]
+scheme = "semver"
 
-`keepachangelog-manager-fork` fits Python projects that prefer a command-oriented release process and a committed changelog. It can be used from `uv run`, `tox`, pre-commit, or CI jobs, and its release commands, version calculation, and GitHub/GitLab integrations make it practical for automated release pipelines.
+[[components]]
+name = "api"
+changelog = "api/CHANGELOG.md"
+tasks_file = "api/TASKS.md"
+match = ["api/**"]
+version_files = ["api/pyproject.toml"]
+tag_template = "api-v{version}"
 
-Its strongest niche is the team that actually wants to stay inside the Keep a Changelog model: explicit `[Unreleased]` editing, KAC-style task tracking, optional fragments, backfill into a real changelog file, and release promotion from that file. In the current site inventory, it is the clearest fit for a KAC-native maintainer workflow rather than a pure commit-log pipeline.
+[[components]]
+name = "web"
+changelog = "web/CHANGELOG.md"
+tasks_file = "web/TASKS.md"
+match = ["web/**"]
+version_files = ["web/package.json"]
+tag_template = "web-v{version}"
+```
+
+Version files can be Python, Node.js, Rust or Tauri manifests. The repository does not have to contain a Python package, although you still need Python to run the tool.
+
+## Hands-on Findings
+
+We ran 6.13.0 from PyPI in a `python:3.12-slim` container on 2026-12-25. The script takes a small app through three releases, lets the tool pick a fourth version, then sets up the two-package repository shown above.
+
+### Letting the tool choose the version
+
+After 3.0.0, we added one `Fixed` entry and asked for the next version:
+
+```text
+--- kaclm version --reference future ---
+3.0.1
+--- kaclm release --bump-versions --yes ---
+Released 3.0.1
+Bumped version in /work/app/pyproject.toml
+Bumped version in /work/app/tipcalc/__init__.py
+```
+
+The changelog it wrote is plain Keep a Changelog Markdown:
+
+```markdown
+## [3.0.1] - 2026-12-25
+### Fixed
+- Reject a negative bill amount.
+
+## [3.0.0] - 2026-12-25
+### Added
+- Split the bill unevenly using per-person weights; output now lists each diner's share.
+```
+
+### Releasing one package from a monorepo
+
+We completed a task for `web`, promoted it into that package's changelog and released it. The `api` package was not touched:
+
+```text
+Promoted 1 task(s)
+Released 0.5.0
+Bumped version in /work/mono/web/package.json
+web/package.json:  "version": "0.5.0"
+api/pyproject.toml:version = "1.0.0"
+```
+
+### Repairing a malformed file
+
+`validate --fix` repaired a heading without brackets, a lowercase change type and a duplicate entry:
+
+```text
+fixed: Line 3: Added brackets around release version
+fixed: Line 4: Changed '### added' to '### Added'
+fixed: Removed duplicate entry under 'added' in version '1.0.0': 'a'
+Validation: resolved all 2 problem(s).
+```
+
+With a `### Bug fixes` heading, which is not a Keep a Changelog type, it stopped with an error and left the whole file unchanged, including the parts it could have repaired.
+
+## Limitations
+
+- **`--fix` is all or nothing.** One heading it cannot map blocks every other repair. Expect some manual cleanup when adopting it on an old, free-form changelog.
+- **There is no `--version` flag.** `kaclm --version` exits with a usage error. Use `pip show keepachangelog-manager-fork`.
+- **`[Unreleased]` disappears after a release.** The next `add` recreates it. This matters if another tool requires the heading to be present.
+- **New changelogs have no comparison links.** Our run produced none. The tool keeps links up to date once a changelog already uses them.
+- **Avoid `--bump-versions` before 6.9.0.** Earlier versions could rewrite version strings in packages installed inside the project's virtual environment. The [changelog](https://github.com/matthewdeanmartin/keepachangelog-manager/blob/main/CHANGELOG.md) records the fix.
+- **The GUI needs Tkinter.** It is missing from slim Docker images and some Linux Python packages.
+- **It is a young fork with few users.** It has one main maintainer, 2 GitHub stars and frequent releases. Pin the version in CI.
+
+## Alternatives
+
+| If you want | Consider |
+|-------------|----------|
+| Release notes generated from commits | [git-cliff]({filename}git-cliff.md) |
+| Fully automatic releases from Conventional Commits | [semantic-release]({filename}semantic-release.md) or [release-please]({filename}release-please.md) |
+| News fragments only, in an established Python tool | [towncrier]({filename}towncrier.md) or [scriv]({filename}scriv.md) |
+| A smaller Keep a Changelog validator and CLI | [python-kacl]({filename}python-kacl.md) |
+| A Python library for reading changelogs | [keepachangelog]({filename}keepachangelog.md) |
+
+See all [Python changelog tools]({filename}../pages/python.md), or try the [decision helper]({filename}../pages/decision-helper.md).
 
 ## Maintenance Status
 
-- Latest version: **5.2.0**
-- Last release: **2026-05-31**
-- GitHub stars: **0**
-- Appears actively maintained.
-- Maintained fork repository: <a href="https://github.com/matthewdeanmartin/keepachangelog-manager" target="_blank" rel="noopener noreferrer">https://github.com/matthewdeanmartin/keepachangelog-manager</a>
-- PyPI package: <a href="https://pypi.org/project/keepachangelog-manager-fork/" target="_blank" rel="noopener noreferrer">keepachangelog-manager-fork</a>
-- Archived upstream: <a href="https://github.com/tomtom-international/keepachangelog-manager" target="_blank" rel="noopener noreferrer">tomtom-international/keepachangelog-manager</a>
+- Latest version: **6.13.0**
+- Last release: **2026-12-24**
+- GitHub stars: **2**
+- License: Apache-2.0
+- Source: [matthewdeanmartin/keepachangelog-manager](https://github.com/matthewdeanmartin/keepachangelog-manager)
+- Documentation: [keepachangelog-manager.readthedocs.io](https://keepachangelog-manager.readthedocs.io/en/latest/)
+- Product page: [matthewdeanmartin.github.io/keepachangelog-manager](https://matthewdeanmartin.github.io/keepachangelog-manager/)
 
-The current fork documents CLI commands for create, add, edit, remove, validate/autofix, version calculation, release, JSON/HTML export, tasks, fragments, backfill, commit-message linting, rewrite planning, GitHub/GitLab automation, GUI flows, and multi-component configuration. The archived upstream has fewer features and should be treated as unsupported historical context with an **Avoid / not recommended** posture, not as a viable package choice.
-
----
-
-## Hands-on findings
-
-A reproducible experiment lives in [`examples/python/keepachangelog-manager/`](https://github.com/matthewdeanmartin/the_changelog_ecosystem/tree/main/examples/python/keepachangelog-manager). All output below is **real**, captured from that run — not hypothetical. This review uses the maintained fork (PyPI: `keepachangelog-manager-fork`), not the archived original.
-
-### What I actually ran
-
-Container base image: `python:3.12-slim`. Tool: `keepachangelog-manager-fork 5.2.0` (installed via `pip install keepachangelog-manager-fork==5.2.0`); CLI entry point `changelogmanager`. The scenario drove a restaurant tip-calculator app through four life-cycle stages:
-
-1. **No changelog** — v1.0.0 code committed, no `CHANGELOG.md` yet.
-2. **Changelog created** — `changelogmanager create` produced the skeleton; `changelogmanager add` added the v1.0.0 entry; `changelogmanager release --override-version 1.0.0 --yes` promoted it.
-3. **Changelog updated** — `changelogmanager add` recorded the v2.0.0 feature under `[Unreleased]`.
-4. **Release v2.0.0 and v3.0.0** — `changelogmanager release --override-version <version> --yes` for each.
-
-### Real output
-
-`CHANGELOG.md` after `create` + `add` (Stage 2 mid-point):
-
-```markdown
-# Changelog
-All notable changes to this project will be documented in this file.
-
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-
-## [Unreleased]
-### Added
-- Compute the tip and total for a single restaurant bill.
-```
-
-`CHANGELOG.md` after the v2.0.0 release (Stage 4a):
-
-```markdown
-# Changelog
-All notable changes to this project will be documented in this file.
-
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-
-## [2.0.0] - 2026-06-02
-### Added
-- Split the bill evenly among a fixed number of diners.
-
-## [1.0.0] - 2026-06-02
-### Added
-- Compute the tip and total for a single restaurant bill.
-```
-
-Final `CHANGELOG.md` after v3.0.0 (Stage 4b):
-
-```markdown
-## [3.0.0] - 2026-06-02
-### Added
-- Split the bill unevenly using per-person weights; output now lists each diner's share.
-
-## [2.0.0] - 2026-06-02
-### Added
-- Split the bill evenly among a fixed number of diners.
-
-## [1.0.0] - 2026-06-02
-### Added
-- Compute the tip and total for a single restaurant bill.
-```
-
-`release` stdout: `Released 2.0.0` — a clean, one-line confirmation. Note the released file contains **no** `[Unreleased]` section and **no** comparison link definitions.
-
-### Current strengths
-
-- **It now covers the full KAC maintainer lifecycle, not just `create`/`add`/`release`.** Tasks, fragments, richer ticket assembly, backfill, version calculation, version syncing, and release publishing make it broader than the earlier snapshot in this article.
-- **`validate --fix` materially improves day-to-day usability.** The current codebase can repair many safe structural issues, normalize headings and dates, deduplicate entries, and restore missing link references that strict KAC workflows care about.
-- **The task workflow is distinctive.** `TASKS.md`, `tickets/`, and fragment support give teams a way to stage work in KAC categories before promoting it into `[Unreleased]`. That is a real differentiator versus parser-only tools.
-- **The automation surface is substantial.** `version`, `release --bump-versions`, GitHub/GitLab release commands, commit-message linting, and rewrite planning make it useful in CI as well as on a maintainer laptop.
-- **It scales beyond one changelog file.** Multi-component configuration and the GUI make it viable for repos where a single `CHANGELOG.md` is not the whole story.
-
-### Caveats to know
-
-- **The workflow is intentionally more opinionated than a tiny parser library.** Teams that only want `show`/`release` on an already hand-maintained changelog may prefer a smaller tool.
-- **Released-only files are a supported shape.** After `release`, the changelog does not keep an empty `[Unreleased]` section by default; the next `add`, fragment collection, or task promotion recreates working state. Teams that want a permanently present empty `[Unreleased]` section should account for that in their local conventions.
-- **This is not the best fit for commit-derived release-note generation.** If the desired workflow is "derive everything from Conventional Commits and publish automatically," tools such as `git-cliff`, `semantic-release`, or `release-please` remain better fits.
-
-### Docs vs. reality
-
-The original description correctly identified the fork as the maintained package, but it understated how much functionality has been added since the upstream split. The current docs and source now cover task promotion, fragment collection, ticket assembly, backfill from several sources, `validate --fix`, version syncing, HTML export, commit-message linting, rewrite planning, GitHub/GitLab automation, and GUI workflows. That broader scope is central to how the tool should be positioned.
+Since our previous review of 5.2.0, the main additions are PEP 440 and CalVer support, history backfill, tasks and fragments, strict validation, independent monorepo releases, failed-release recovery, and version files for Node.js, Rust and Tauri.
 
 ## Verdict
 
 **Verdict: Recommended with caveats**
 
-`keepachangelog-manager-fork` is a strong recommendation for teams that want to stay inside a Keep a Changelog workflow instead of replacing it with commit-derived prose. It creates a real maintainer loop around KAC files: stage work, validate and repair structure, compute the next version, promote a release, and publish the result.
+Choose `keepachangelog-manager-fork` if people write your changelog and you want tooling around that file: validation in CI, staged tasks, version bumps and published releases. It is most useful when you would otherwise maintain those steps as shell scripts.
 
-It is especially compelling when you want KACL-style task management or promotion into `[Unreleased]`, because that workflow is rare in the rest of the ecosystem. The caveat is scope: if your team wants a minimal parser or a purely Conventional-Commits-driven release bot, this is more tool than you need and a different philosophy than you want. The archived non-fork upstream should not be selected for new work.
+Skip it if you want release notes derived from commits, if you only need a parser, or if you need a tool with a large user base. And since we maintain it, try one of the alternatives above before you decide.

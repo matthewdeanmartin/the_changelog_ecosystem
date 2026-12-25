@@ -70,7 +70,7 @@ For new projects, use it directly when you want a building block. Use semantic-r
 
 ## Maintenance Status
 
-- Latest version: **7.2.0**
+- Latest version: **8.1.3**
 - Appears actively maintained.
 - Repository: <a href="https://github.com/conventional-changelog/conventional-changelog" target="_blank" rel="noopener noreferrer">https://github.com/conventional-changelog/conventional-changelog</a>
 

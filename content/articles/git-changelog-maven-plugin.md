@@ -78,7 +78,7 @@ Gradle projects should look elsewhere, and teams that want broader cross-languag
 
 - Latest version: **2.2.11**
 - Last release: **2025-07-29**
-- GitHub stars: **93**
+- GitHub stars: **92**
 - Appears actively maintained.
 - Repository: <a href="https://github.com/tomasbjerre/git-changelog-maven-plugin" target="_blank" rel="noopener noreferrer">https://github.com/tomasbjerre/git-changelog-maven-plugin</a>
 

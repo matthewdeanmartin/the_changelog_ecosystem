@@ -68,7 +68,7 @@ It is not useful for teams that want release notes generated from commits, pull 
 
 - Latest version: **3.9.1**
 - Last release: **2025-10-19**
-- GitHub stars: **112**
+- GitHub stars: **111**
 - Appears actively maintained.
 - Repository: <a href="https://github.com/rhysd/changelog-from-release" target="_blank" rel="noopener noreferrer">https://github.com/rhysd/changelog-from-release</a>
 

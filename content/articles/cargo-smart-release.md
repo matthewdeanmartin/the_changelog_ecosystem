@@ -60,9 +60,9 @@ For a single crate, `release-plz`, `cargo-release`, or direct `git-cliff` may be
 
 ## Maintenance Status
 
-- Latest version: **0.21.11**
-- Last release: **2026-03-22**
-- GitHub stars: **119**
+- Latest version: **0.22.0**
+- Last release: **2026-11-01**
+- GitHub stars: **131**
 - Appears actively maintained.
 - Repository: <a href="https://github.com/GitoxideLabs/cargo-smart-release" target="_blank" rel="noopener noreferrer">https://github.com/GitoxideLabs/cargo-smart-release</a>
 

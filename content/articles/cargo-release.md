@@ -66,9 +66,9 @@ For changelogs, treat it as glue. Projects that only need release notes should u
 
 ## Maintenance Status
 
-- Latest version: **1.1.2**
-- Last release: **2026-03-24**
-- GitHub stars: **1,560**
+- Latest version: **1.1.7**
+- Last release: **2026-10-21**
+- GitHub stars: **1,607**
 - Appears actively maintained.
 - Repository: <a href="https://github.com/crate-ci/cargo-release" target="_blank" rel="noopener noreferrer">https://github.com/crate-ci/cargo-release</a>
 

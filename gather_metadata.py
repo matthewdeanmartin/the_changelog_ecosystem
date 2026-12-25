@@ -35,9 +35,6 @@ GH_API = "https://api.github.com"
 
 def _session() -> requests.Session:
     s = requests.Session()
-    token = os.environ.get("GITHUB_TOKEN", "")
-    if token:
-        s.headers["Authorization"] = f"Bearer {token}"
     s.headers["User-Agent"] = "the-changelog-ecosystem/1.0 (https://github.com/matthewdeanmartin)"
     return s
 
@@ -49,6 +46,18 @@ def _needs_refresh(tool: dict, force: bool) -> bool:
         tool.get(f) is None
         for f in ("latest_version", "last_release_date", "stars", "archived")
     )
+
+
+def _github_headers() -> dict[str, str]:
+    """Headers for api.github.com only; the token must never reach other hosts."""
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+    token = os.environ.get("GITHUB_TOKEN", "")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    return headers
 
 
 # ── Registry fetchers ──────────────────────────────────────────────────────────
@@ -203,7 +212,7 @@ def fetch_github(tool: dict, session: requests.Session) -> dict:
 
     repo_data = http_cache.get(
         f"{GH_API}/repos/{owner_repo}",
-        headers={"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"},
+        headers=_github_headers(),
         session=session,
     )
     if not repo_data:
@@ -218,7 +227,7 @@ def fetch_github(tool: dict, session: requests.Session) -> dict:
     if tool.get("distribution") == "github" or tool.get("latest_version") is None:
         release_data = http_cache.get(
             f"{GH_API}/repos/{owner_repo}/releases/latest",
-            headers={"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"},
+            headers=_github_headers(),
             session=session,
         )
         if release_data and release_data.get("tag_name"):
@@ -305,9 +314,11 @@ def main() -> None:
         if tool.get("repo") and "github.com" in (tool.get("repo") or ""):
             try:
                 gh_data = fetch_github(tool, session)
-                # Only fill stars/archived from GitHub if not already set
+                # GitHub owns stars/archived, so --force refreshes them. The
+                # registry owns version/date; GitHub only fills those gaps.
                 for field in ("stars", "archived", "latest_version", "last_release_date"):
-                    if field in gh_data and tool.get(field) is None:
+                    refresh = args.force and field in ("stars", "archived")
+                    if gh_data.get(field) is not None and (refresh or tool.get(field) is None):
                         updates[field] = gh_data[field]
                 time.sleep(0.3)
             except Exception as exc:

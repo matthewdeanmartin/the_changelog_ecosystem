@@ -1,8 +1,8 @@
-Title: Rust Tools
+Title: Rust Changelog and Release Tools
 Date: 2026-05-31
 Slug: rust
 sortorder: 11
-Summary: Changelog and release management tools for Rust.
+Summary: Compare 6 changelog and release management tools for Rust, including cargo-release, git-cliff, release-plz.
 
 ## Recommended (3)
 - **[cargo-release](../reviews/cargo-release/)** — Cargo subcommand for crate release automation; commonly combined with git-cliff or cargo-dist for changelog/release pipelines.

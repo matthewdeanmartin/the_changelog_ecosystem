@@ -72,9 +72,9 @@ For libraries, it is usually unnecessary. Library crates care more about crates.
 
 ## Maintenance Status
 
-- Latest version: **0.32.0**
-- Last release: **2026-05-22**
-- GitHub stars: **2,044**
+- Latest version: **0.34.0**
+- Last release: **2026-11-02**
+- GitHub stars: **2,170**
 - Appears actively maintained.
 - Repository: <a href="https://github.com/axodotdev/cargo-dist" target="_blank" rel="noopener noreferrer">https://github.com/axodotdev/cargo-dist</a>
 

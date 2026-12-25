@@ -1,0 +1,18 @@
+[versioning]
+scheme = "semver"
+
+[[components]]
+name = "api"
+changelog = "api/CHANGELOG.md"
+tasks_file = "api/TASKS.md"
+match = ["api/**"]
+version_files = ["api/pyproject.toml"]
+tag_template = "api-v{version}"
+
+[[components]]
+name = "web"
+changelog = "web/CHANGELOG.md"
+tasks_file = "web/TASKS.md"
+match = ["web/**"]
+version_files = ["web/package.json"]
+tag_template = "web-v{version}"

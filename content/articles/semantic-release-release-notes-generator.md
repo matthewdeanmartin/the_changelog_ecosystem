@@ -67,7 +67,7 @@ This is core semantic-release infrastructure for Node projects. Use it as part o
 
 ## Maintenance Status
 
-- Latest version: **14.1.1**
+- Latest version: **15.0.1**
 - Appears actively maintained.
 - Repository: <a href="https://github.com/semantic-release/release-notes-generator" target="_blank" rel="noopener noreferrer">https://github.com/semantic-release/release-notes-generator</a>
 

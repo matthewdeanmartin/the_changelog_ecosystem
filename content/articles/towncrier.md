@@ -71,8 +71,8 @@ Its model is especially good for contributor-heavy open source projects. Small a
 
 ## Maintenance Status
 
-- Latest published version: **25.8.0** (last release 2025-08-30); the hands-on experiment pinned **24.8.0**.
-- GitHub stars: **899**
+- Latest published version: **26.9.0** (last release 2026-09-04); the hands-on experiment pinned **24.8.0**.
+- GitHub stars: **940**
 - Appears actively maintained.
 - Repository: <a href="https://github.com/twisted/towncrier" target="_blank" rel="noopener noreferrer">https://github.com/twisted/towncrier</a>
 

@@ -1,8 +1,8 @@
-Title: npm Tools
+Title: npm Changelog and Release Tools
 Date: 2026-05-31
 Slug: node
 sortorder: 13
-Summary: Changelog and release management tools for npm.
+Summary: Compare 13 changelog and release management tools for npm, including @changesets/changelog-github, @semantic-release/release-notes-generator, Changesets.
 
 ## Recommended (8)
 - **[@changesets/changelog-github](../reviews/changesets-changelog-github/)** — Changesets changelog generator that links changelog entries to GitHub commits, PRs, and users.

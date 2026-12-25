@@ -1,8 +1,8 @@
-Title: About
+Title: About The Changelog Ecosystem
 Date: 2026-05-31
 Slug: about
 sortorder: 3
-Summary: About The Changelog Ecosystem project.
+Summary: Who runs The Changelog Ecosystem, how changelog tools are tested and reviewed, and the conflict of interest to know about.
 
 ## Why This Exists
 
@@ -10,7 +10,7 @@ Managing changelogs is a small but surprisingly painful part of the software dev
 Every ecosystem has solved it differently, and the solutions range from excellent to abandoned.
 
 This site started after too much time was spent on
-[keepachangelog-manager-fork](https://github.com/matthewdeanmartin/keepachangelog-manager) —
+[keepachangelog-manager-fork]({filename}../articles/keepachangelog-manager.md) —
 a Python tool that implements the [Keep a Changelog](https://keepachangelog.com/) spec with
 validation, task staging, formatting, and release automation. After building it, the question became:
 *how does it compare to everything else out there?*
@@ -40,6 +40,14 @@ Reviews are based on:
 4. Checking GitHub for maintenance signals (last commit, open issues, stars)
 
 All reviews note the version tested and the date reviewed, since tool quality changes over time.
+
+## Conflict of Interest
+
+This site's author also maintains
+[keepachangelog-manager-fork]({filename}../articles/keepachangelog-manager.md)
+([source](https://github.com/matthewdeanmartin/keepachangelog-manager)),
+one of the tools reviewed here. That review carries a disclosure at the top. Its verdict
+is our own assessment of our own tool, so compare it with the alternatives before choosing.
 
 ## Author
 

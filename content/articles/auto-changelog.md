@@ -72,7 +72,7 @@ In 2026 it is best viewed as a mature utility rather than a strategic release pl
 
 ## Maintenance Status
 
-- Latest version: **2.6.0**
+- Latest version: **2.7.0**
 - Tool status in this survey: **unmaintained**
 - Repository: <a href="https://github.com/CookPete/auto-changelog" target="_blank" rel="noopener noreferrer">https://github.com/CookPete/auto-changelog</a>
 

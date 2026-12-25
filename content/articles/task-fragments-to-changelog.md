@@ -4,7 +4,7 @@ Slug: task-fragments-to-changelog
 Ecosystem: Cross
 Tags: task-tracking, keep-a-changelog, news-fragments, release-notes, python
 Tool_Status: research
-Summary: The fragment-aggregation pattern applied to tasks — one file per card, promoted later into TASKS.md or a changelog — and how keepachangelog-manager-fork bridges completed TASK.md items into Keep a Changelog entries.
+Summary: The fragment-aggregation pattern applied to tasks — one file per card, promoted later into TASKS.md or a changelog — and how keepachangelog-manager-fork bridges completed TASKS.md items into Keep a Changelog entries.
 
 ## Overview
 
@@ -43,7 +43,7 @@ task, and when it is done, promote it into the changelog. That promotion — tas
 provenance in git, then a curated release note — is the narrow, useful bridge this
 whole section exists to document.
 
-## keepachangelog-manager-fork: TASK.md → changelog
+## keepachangelog-manager-fork: TASKS.md → changelog
 
 The clearest working example on this site is
 [keepachangelog-manager-fork]({filename}keepachangelog-manager.md). It supports
@@ -53,7 +53,8 @@ Changelog file:
 
 ```toml
 # changelogmanager.toml
-[component.client]
+[[components]]
+name = "client"
 changelog = "client/CHANGELOG.md"
 tasks_file = "client/TASKS.md"
 ```

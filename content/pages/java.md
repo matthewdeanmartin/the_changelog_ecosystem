@@ -1,8 +1,8 @@
-Title: Java Tools
+Title: Java Changelog and Release Tools
 Date: 2026-05-31
 Slug: java
 sortorder: 14
-Summary: Changelog and release management tools for Java.
+Summary: Compare 5 changelog and release management tools for Java, including git-changelog-maven-plugin, com.diffplug.spotless-changelog, org.jetbrains.changelog.
 
 ## Recommended (1)
 - **[git-changelog-maven-plugin](../reviews/git-changelog-maven-plugin/)** — Maven plugin that generates changelogs or release notes from a git repository, with issue tracker integration.

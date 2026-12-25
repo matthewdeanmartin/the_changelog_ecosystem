@@ -69,9 +69,9 @@ For new GitHub projects, compare it with GitHub generated release notes, Release
 
 ## Maintenance Status
 
-- Latest version: **1.18.0**
-- Last release: **2026-03-18**
-- GitHub stars: **7,525**
+- Latest version: **1.23.0**
+- Last release: **2026-12-15**
+- GitHub stars: **7,534**
 - Appears actively maintained.
 - Repository: <a href="https://github.com/github-changelog-generator/github-changelog-generator" target="_blank" rel="noopener noreferrer">https://github.com/github-changelog-generator/github-changelog-generator</a>
 

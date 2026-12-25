@@ -68,9 +68,9 @@ It is heavier than GitVersion or Versionize if you only need version calculation
 
 ## Maintenance Status
 
-- Latest version: **0.21.0**
-- Last release: **2026-05-22**
-- GitHub stars: **767**
+- Latest version: **0.25.5**
+- Last release: **2026-12-10**
+- GitHub stars: **770**
 - Appears actively maintained.
 - Repository: <a href="https://github.com/xoofx/dotnet-releaser" target="_blank" rel="noopener noreferrer">https://github.com/xoofx/dotnet-releaser</a>
 

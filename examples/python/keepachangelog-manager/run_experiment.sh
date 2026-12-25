@@ -11,6 +11,8 @@
 #   Stage 3 — Add the v2.0.0 feature entry via `changelogmanager add`.
 #   Stage 4a — `changelogmanager release 2.0.0`; tag.
 #   Stage 4b — Add v3.0.0 entry, release, tag.
+#   Stage 6 — Monorepo components, tasks promotion, validate --fix.
+#   Stage 5 — Let the tool pick the next version and sync pyproject.toml; strict validate.
 set -euo pipefail
 
 exec > >(tee /work/out/transcript.txt) 2>&1
@@ -30,7 +32,7 @@ git config user.name  "Experiment Bot"
 git config user.email "bot@example.invalid"
 git config commit.gpgsign false
 echo "tool under test:"
-changelogmanager --version 2>/dev/null || python -c "import keepachangelog_manager; print('keepachangelog-manager-fork', keepachangelog_manager.__version__)" 2>/dev/null || echo "version not directly queryable"
+kaclm --version || pip show keepachangelog-manager-fork | grep -E '^(Name|Version):'
 
 # ---- STAGE 1: no changelog --------------------------------------------------
 banner "STAGE 1: v1.0.0 code, NO changelog"
@@ -94,6 +96,44 @@ changelogmanager release --override-version 3.0.0 --yes
 git add -A && git commit -q -m "chore(release): 3.0.0"
 git tag v3.0.0
 dump_changelog
+
+# ---- STAGE 5: tool-chosen version, version-file sync, strict validation ------
+banner "STAGE 5: inferred version, --bump-versions, validate --strict"
+kaclm add --change-type fixed --message "Reject a negative bill amount."
+echo "--- kaclm version --reference future ---"
+kaclm version --reference future
+echo "--- kaclm release --bump-versions --dry-run ---"
+kaclm release --bump-versions --dry-run --yes || echo "(exit $?)"
+echo "--- kaclm release --bump-versions --yes ---"
+kaclm release --bump-versions --yes || echo "(exit $?)"
+grep '^version' pyproject.toml
+git diff --stat
+echo "--- kaclm validate --strict ---"
+kaclm validate --strict || echo "(exit $?)"
+dump_changelog
+
+# ---- STAGE 6: monorepo components and validate --fix (scratch dir) -----------
+banner "STAGE 6: two components, tasks promotion, validate --fix"
+mkdir -p /work/mono/api /work/mono/web && cd /work/mono && git init -q
+printf '[project]\nname = "api"\nversion = "1.0.0"\n' > api/pyproject.toml
+printf '{\n  "name": "web",\n  "version": "0.4.0"\n}\n' > web/package.json
+cp $SCENARIO/changelogmanager.toml .
+kaclm --component api create
+kaclm --component web create
+kaclm components validate
+kaclm --component web tasks add added "Dark mode"
+kaclm --component web tasks check "Dark mode"
+kaclm --component web tasks promote
+kaclm --component web release --override-version 0.5.0 --bump-versions --yes
+grep version web/package.json api/pyproject.toml
+printf '# Changelog\n\n## 1.0.0 - 2026-01-02\n### added\n- a\n- a\n' > fixable.md
+printf '# Changelog\n\n## 1.0.0 - 2026-01-02\n### Bug fixes\n- a\n- a\n' > unfixable.md
+for f in fixable unfixable; do
+  echo "--- validate --fix $f.md ---"
+  kaclm --input-file $f.md validate --fix || echo "(exit $?)"
+  cat $f.md
+done
+cd /work/app
 
 # ---- artifacts --------------------------------------------------------------
 banner "DONE — copying artifacts to out/"

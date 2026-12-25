@@ -74,7 +74,7 @@ In new projects, `git-cliff` usually offers a more active path with similar or b
 
 - Latest version: **0.15.4**
 - Last release: **2023-02-15**
-- GitHub stars: **2,874**
+- GitHub stars: **2,856**
 - **Repository is archived** — no new development expected.
 - Repository: <a href="https://github.com/git-chglog/git-chglog" target="_blank" rel="noopener noreferrer">https://github.com/git-chglog/git-chglog</a>
 

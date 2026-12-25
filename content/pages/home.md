@@ -1,10 +1,10 @@
-Title: Home
+Title: Changelog and Release Management Tools, Reviewed
 save_as: index.html
 url:
 Date: 2026-05-31
 Slug: home
 sortorder: 1
-Summary: Reviews and metadata for changelog and release management tools across every ecosystem.
+Summary: Reviews of changelog and release-notes tools for Python, Node, Rust, Go, Java, Ruby and .NET. Compare git-cliff, semantic-release, towncrier and more.
 
 ## What Is This?
 
@@ -50,10 +50,11 @@ archive status, and distribution links for every tracked tool.
 ## About
 
 This site grew out of maintaining
-[keepachangelog-manager-fork](https://github.com/matthewdeanmartin/keepachangelog-manager) —
+[keepachangelog-manager-fork]({filename}../articles/keepachangelog-manager.md) —
 a Python tool for managing [Keep a Changelog](https://keepachangelog.com/)-format files,
 including KACL-native task workflows, validation, and release automation.
 After putting significant work into it, it became clear that the broader landscape of
 changelog tooling is fragmented, poorly documented, and hard to navigate.
 
-This is the map.
+This is the map. Because one of the reviewed tools is our own, that review
+[says so]({filename}about.md) and lists its limitations.

@@ -67,7 +67,7 @@ It should be paired with a changelog or release-note tool for publication — nb
 
 - Version used in testing: **3.7.112** (the installable stable release).
 - Latest published metadata also shows a `3.10.x-alpha` build; the site's `1900-01-01` last-release date is a placeholder artifact.
-- GitHub stars: **1,563**
+- GitHub stars: **1,601**
 - Maintained under the `dotnet` org.
 - Repository: <a href="https://github.com/dotnet/Nerdbank.GitVersioning" target="_blank" rel="noopener noreferrer">https://github.com/dotnet/Nerdbank.GitVersioning</a>
 

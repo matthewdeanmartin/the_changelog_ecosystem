@@ -52,9 +52,9 @@ It does not replace a GitHub Release uploader, artifact publisher, or NuGet publ
 
 ## Maintenance Status
 
-- Latest version: **2.5.0**
-- Last release: **2026-02-01**
-- GitHub stars: **373**
+- Latest version: **2.8.0**
+- Last release: **2026-11-26**
+- GitHub stars: **380**
 - Appears actively maintained.
 - Repository: <a href="https://github.com/versionize/versionize" target="_blank" rel="noopener noreferrer">https://github.com/versionize/versionize</a>
 

@@ -101,8 +101,8 @@ Its niche is "treat the changelog as a governed artifact and check it aggressive
 
 ## Maintenance Status
 
-- Latest version: **0.7.3**
-- Last release: **2026-06-19**
+- Latest version: **0.7.7**
+- Last release: **2026-10-01**
 - GitHub stars: **25**
 - GitHub repository is not archived and was updated in 2026, but its README now redirects users to GitLab.
 - PyPI metadata and README reflect a newer command surface than the old GitHub README.

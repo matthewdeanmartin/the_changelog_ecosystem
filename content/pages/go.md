@@ -1,8 +1,8 @@
-Title: Go Tools
+Title: Go Changelog and Release Tools
 Date: 2026-05-31
 Slug: go
 sortorder: 12
-Summary: Changelog and release management tools for Go.
+Summary: Compare 4 changelog and release management tools for Go, including changie, goreleaser, changelog-generator.
 
 ## Recommended (2)
 - **[changie](../reviews/changie/)** — Automated changelog tool for projects using conventional commits

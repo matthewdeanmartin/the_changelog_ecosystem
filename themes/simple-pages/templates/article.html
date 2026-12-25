@@ -1,15 +1,38 @@
 {% extends "base.html" %}
 
-{% block title %}{{ article.title | e }} - {{ SITENAME | e }}{% endblock %}
+{% block title %}{{ (article.seo_title or (article.title ~ (" review" if article.tool_url else ""))) | e }} - {{ SITENAME | e }}{% endblock %}
+
+{% block structured_data %}
+{%- if SITEURL %}
+{#- Article, not Review: a self-assigned rating is not eligible for review rich results. #}
+{%- set page_url = SITEURL ~ "/" ~ article.url %}
+{%- set site_org = {"@type": "Organization", "name": AUTHOR, "url": SITEURL ~ "/about/"} %}
+{%- set ld = {"@context": "https://schema.org", "@graph": [
+    {"@type": "Article", "headline": (article.seo_title or article.title) | striptags, "description": article.summary | striptags, "datePublished": article.date.isoformat(), "dateModified": (article.modified or article.date).isoformat(), "mainEntityOfPage": page_url, "author": site_org, "publisher": site_org},
+    {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITEURL ~ "/"},
+        {"@type": "ListItem", "position": 2, "name": "All Tools", "item": SITEURL ~ "/tools/"},
+        {"@type": "ListItem", "position": 3, "name": article.title | striptags}
+    ]}
+]} %}
+    <script type="application/ld+json">{{ ld | tojson }}</script>
+{%- endif %}
+{% endblock %}
 
 {% block content %}
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="{{ SITEURL }}/">Home</a> / <a href="{{ SITEURL }}/tools/">All Tools</a> / <span aria-current="page">{{ article.title | e }}</span>
+</nav>
 <article class="review">
     <div class="review-header">
         <div class="review-header__meta">
             <span class="ecosystem-badge ecosystem-badge--{{ article.ecosystem | lower | replace('#', 'sharp') | replace('.', 'dot') | replace('/', '-') }}">{{ article.ecosystem | e }}</span>
-            <span class="article-date">{{ article.date.strftime('%Y-%m-%d') }}</span>
+            <span class="article-date">Published <time datetime="{{ article.date.strftime('%Y-%m-%d') }}">{{ article.date.strftime('%Y-%m-%d') }}</time></span>
+            {% if article.modified %}
+            <span class="article-date">Updated <time datetime="{{ article.modified.strftime('%Y-%m-%d') }}">{{ article.modified.strftime('%Y-%m-%d') }}</time></span>
+            {% endif %}
             {% if article.tool_version %}
-            <span class="tool-version">v{{ article.tool_version }}</span>
+            <span class="tool-version">Reviewed: v{{ article.tool_version }}</span>
             {% endif %}
         </div>
         <h1>{{ article.title | e }}</h1>

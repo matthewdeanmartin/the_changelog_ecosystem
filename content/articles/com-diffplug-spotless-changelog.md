@@ -64,7 +64,7 @@ It is not a good match for teams that want release notes generated from commits,
 ## Maintenance Status
 
 - Latest version: **3.1.2**
-- GitHub stars: **48**
+- GitHub stars: **49**
 - Appears actively maintained.
 - Repository: <a href="https://github.com/diffplug/spotless-changelog" target="_blank" rel="noopener noreferrer">https://github.com/diffplug/spotless-changelog</a>
 

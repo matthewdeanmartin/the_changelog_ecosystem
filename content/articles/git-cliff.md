@@ -113,9 +113,9 @@ It is the right primitive when the team wants commit-derived changelogs. It is n
 
 ## Maintenance Status
 
-- Latest version: **2.13.1**
-- Last release: **2026-04-26**
-- GitHub stars: **11,909**
+- Latest version: **2.14.2**
+- Last release: **2026-09-18**
+- GitHub stars: **12,513**
 - Appears actively maintained.
 - Repository: <a href="https://github.com/orhun/git-cliff" target="_blank" rel="noopener noreferrer">https://github.com/orhun/git-cliff</a>
 

@@ -1,6 +1,13 @@
 {% extends "base.html" %}
 
-{% block title %}{{ page.title | e }} - {{ SITENAME | e }}{% endblock %}
+{% block title %}{{ (page.seo_title or page.title) | e }} - {{ SITENAME | e }}{% endblock %}
+
+{% block structured_data %}
+{%- if SITEURL and page.slug == "home" %}
+{%- set ld = {"@context": "https://schema.org", "@type": "WebSite", "name": SITENAME, "url": SITEURL ~ "/", "description": page.summary | striptags} %}
+    <script type="application/ld+json">{{ ld | tojson }}</script>
+{%- endif %}
+{% endblock %}
 
 {% block content %}
 <article class="page">

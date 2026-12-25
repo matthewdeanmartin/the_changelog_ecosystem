@@ -83,7 +83,7 @@ It is less useful for packages that need version bumping, publishing, or monorep
 
 ## Maintenance Status
 
-- Latest version: **14.0.0**
+- Latest version: **15.0.5**
 - Appears actively maintained.
 - Repository: <a href="https://github.com/antfu/changelogithub" target="_blank" rel="noopener noreferrer">https://github.com/antfu/changelogithub</a>
 

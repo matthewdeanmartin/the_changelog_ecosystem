@@ -310,11 +310,11 @@ def generate_tools_page(tools: list[dict], ratings: dict[str, dict[str, str]]) -
 
     reviewed_count = sum(1 for t in tools if t.get("reviewed"))
 
-    return f"""Title: All Tools
+    return f"""Title: All Changelog and Release Tools
 Date: 2026-05-31
 Slug: tools
 sortorder: 2
-Summary: Full metadata table of every tracked changelog and release tool.
+Summary: Compare {len(tools)} changelog and release tools by ecosystem, latest version, GitHub stars and verdict, with a full review of each.
 
 ## Tool Inventory
 
@@ -403,11 +403,17 @@ def generate_ecosystem_page(
         else 50
     )
 
-    return f"""Title: {label} Tools
+    names = [t["name"] for t in grouped_reviewed["recommended"]]
+    names += [t["name"] for t in grouped_reviewed["situational"]]
+    examples = ", ".join(names[:3])
+    summary = f"Compare {len(eco_tools)} changelog and release management tools for {label}"
+    summary += f", including {examples}." if examples else "."
+
+    return f"""Title: {label} Changelog and Release Tools
 Date: 2026-05-31
 Slug: {ecosystem}
 sortorder: {sortorder}
-Summary: Changelog and release management tools for {label}.
+Summary: {summary}
 
 {body}
 """
@@ -478,11 +484,11 @@ def generate_gha_page(
     body = "\n".join(sections)
     tier1 = sum(1 for t in gha if t.get("gha_tier") == 1)
 
-    return f"""Title: GitHub Actions
+    return f"""Title: GitHub Actions for Changelogs and Release Notes
 Date: 2026-07-01
 Slug: github-actions
 sortorder: 8
-Summary: Changelog and release-note GitHub Actions, grouped by what they do.
+Summary: {len(gha)} GitHub Actions for changelogs and release notes, grouped by what they do: changelog editing, note generation, Conventional Commits and full releases.
 
 ## About This Page
 

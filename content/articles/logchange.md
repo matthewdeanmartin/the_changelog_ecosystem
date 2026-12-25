@@ -152,9 +152,9 @@ less automated than Conventional Commits workflows.
 
 ## Maintenance Status
 
-- Latest version: **1.19.15**
-- Last release: **2026-05-13**
-- GitHub stars: **71**
+- Latest version: **1.20.0**
+- Last release: **2026-10-04**
+- GitHub stars: **73**
 - Appears actively maintained.
 - Repository: <a href="https://github.com/logchange/logchange" target="_blank" rel="noopener noreferrer">https://github.com/logchange/logchange</a>
 

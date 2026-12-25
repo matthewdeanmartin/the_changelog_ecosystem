@@ -71,8 +71,8 @@ The strongest fit is a large Python service, library family, or platform project
 
 ## Maintenance Status
 
-- Latest version: **4.1.0**
-- Last release: **2024-03-04**
+- Latest version: **4.2.0**
+- Last release: **2026-12-22**
 - GitHub stars: **62**
 - Appears actively maintained.
 - Repository: <a href="https://docs.openstack.org/reno/latest/" target="_blank" rel="noopener noreferrer">https://docs.openstack.org/reno/latest/</a>

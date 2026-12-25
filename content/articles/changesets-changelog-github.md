@@ -57,7 +57,7 @@ This fits GitHub-hosted npm monorepos using Changesets. It is irrelevant without
 
 ## Maintenance Status
 
-- Latest version: **0.7.0**
+- Latest version: **2.0.1**
 - Appears active as part of the Changesets package family.
 - Repository: <a href="https://github.com/changesets/changesets" target="_blank" rel="noopener noreferrer">https://github.com/changesets/changesets</a>
 

@@ -15,6 +15,7 @@ class DocumentSummary(HTMLParser):
         self.in_title = False
         self.title_parts: list[str] = []
         self.viewport = False
+        self.description = ""
         self.h1_count = 0
         self.assets: list[tuple[str, str]] = []
 
@@ -35,6 +36,8 @@ class DocumentSummary(HTMLParser):
             self.in_title = True
         elif tag == "meta" and attr.get("name", "").lower() == "viewport":
             self.viewport = bool(attr.get("content", "").strip())
+        elif tag == "meta" and attr.get("name", "").lower() == "description":
+            self.description = attr.get("content", "").strip()
         elif tag == "h1":
             self.h1_count += 1
         elif tag in {"link", "script", "img"}:
@@ -76,6 +79,7 @@ def main() -> int:
     site_dir = args.site_dir.resolve()
     html_files = sorted(site_dir.rglob("*.html"))
     errors: list[str] = []
+    titles: dict[str, Path] = {}
 
     if not site_dir.exists():
         errors.append(f"{site_dir}: site output directory does not exist; run make html first")
@@ -105,6 +109,12 @@ def main() -> int:
             errors.append(f"{rel}: missing <html lang=\"...\">")
         if not summary.title:
             errors.append(f"{rel}: missing non-empty <title>")
+        elif summary.title in titles:
+            errors.append(f"{rel}: duplicate <title> also used by {titles[summary.title]}")
+        else:
+            titles[summary.title] = rel
+        if not summary.description:
+            errors.append(f"{rel}: missing meta description")
         if not summary.viewport:
             errors.append(f"{rel}: missing viewport meta tag")
         if summary.h1_count == 0:

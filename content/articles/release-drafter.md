@@ -79,9 +79,9 @@ It does not update version files, publish packages, or maintain `CHANGELOG.md` b
 
 ## Maintenance Status
 
-- Latest version: **7.3.1**
-- Last release: **2026-05-25**
-- GitHub stars: **3,879**
+- Latest version: **8.0.0**
+- Last release: **2026-12-16**
+- GitHub stars: **3,963**
 - Appears actively maintained.
 - Repository: <a href="https://github.com/release-drafter/release-drafter" target="_blank" rel="noopener noreferrer">https://github.com/release-drafter/release-drafter</a>
 

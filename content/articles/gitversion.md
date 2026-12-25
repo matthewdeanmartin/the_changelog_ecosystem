@@ -63,8 +63,8 @@ GitVersion produces structured version data, not release prose. Pair it with a c
 ## Maintenance Status
 
 - Latest installable stable version (at experiment time): **6.0.2**
-- Last release: **2026-03-23** (6.x line)
-- GitHub stars: **3,118**
+- Latest published version: **7.0.2** (2026-12-16), not yet tested here
+- GitHub stars: **3,148**
 - Appears actively maintained.
 - Repository: <a href="https://github.com/GitTools/GitVersion" target="_blank" rel="noopener noreferrer">https://github.com/GitTools/GitVersion</a>
 

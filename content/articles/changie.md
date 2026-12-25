@@ -66,9 +66,9 @@ It does not build binaries or publish GitHub Releases. Pair it with GoReleaser, 
 
 ## Maintenance Status
 
-- Latest version: **1.24.0**
-- Last release: **2025-11-22**
-- GitHub stars: **879**
+- Latest version: **1.27.0**
+- Last release: **2026-12-06**
+- GitHub stars: **932**
 - Appears actively maintained.
 - Repository: <a href="https://github.com/miniscruff/changie" target="_blank" rel="noopener noreferrer">https://github.com/miniscruff/changie</a>
 

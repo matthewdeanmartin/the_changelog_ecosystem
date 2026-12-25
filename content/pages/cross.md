@@ -1,8 +1,8 @@
-Title: Cross-ecosystem Tools
+Title: Cross-ecosystem Changelog and Release Tools
 Date: 2026-05-31
 Slug: cross
 sortorder: 19
-Summary: Changelog and release management tools for Cross-ecosystem.
+Summary: Compare 8 changelog and release management tools for Cross-ecosystem, including GitHub Automatically Generated Release Notes, GitLab Changelogs, Keep a Changelog.
 
 ## Recommended (5)
 - **[GitHub Automatically Generated Release Notes](../reviews/github-automatically-generated-release-notes/)** — Built-in GitHub release-note generator based on merged pull requests, contributors, and changelog comparison links.

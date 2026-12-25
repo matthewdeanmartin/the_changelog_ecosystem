@@ -1,8 +1,8 @@
-Title: NuGet Tools
+Title: NuGet Changelog and Release Tools
 Date: 2026-05-31
 Slug: dotnet
 sortorder: 16
-Summary: Changelog and release management tools for NuGet.
+Summary: Compare 6 changelog and release management tools for NuGet, including GitVersion, Nerdbank.GitVersioning, dotnet-releaser.
 
 ## Recommended (4)
 - **[dotnet-releaser](../reviews/dotnet-releaser/)** — All-in-one .NET release CLI for building, testing, packaging, creating release notes from PRs/commits, publishing to NuGet, and creating GitHub releases.

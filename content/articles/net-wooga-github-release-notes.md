@@ -5,7 +5,7 @@ Ecosystem: Java
 Tags: github-integration, gradle-plugin, java, release-notes, github-releases, mature, ci-only, hands-on
 Tool_URL: https://plugins.gradle.org/plugin/net.wooga.github-release-notes
 Tool_Version: 4.1.1
-Tool_Status: mature
+Tool_Status: archived
 Experiment: examples/java/net-wooga-github-release-notes/
 Summary: Gradle plugin that builds GitHub Release messages from PR data via the GitHub API; hands-on testing found it cannot be resolved from the standard Gradle Plugin Portal and produces no local changelog artifact.
 
@@ -65,6 +65,7 @@ Its main value is compatibility with an existing Atlas release setup, not broad 
 - Latest version: **4.1.1**
 - Last release: **2024-01-16**
 - GitHub stars: **0**
+- **Repository is archived on GitHub**; no new development expected.
 - Repository: <a href="https://github.com/wooga/atlas-release" target="_blank" rel="noopener noreferrer">https://github.com/wooga/atlas-release</a>
 
 The plugin has a much narrower ecosystem footprint than the other Java entries here and appears to be Wooga-internal tooling published publicly but not maintained for external use.

@@ -120,9 +120,9 @@ It is inappropriate for teams that publish from GitLab, want fragment files, pre
 
 ## Maintenance Status
 
-- Latest version: **5.0.0** (action) / **17.7.0** (CLI tested)
-- Last release: **2026-04-22**
-- GitHub stars: **2,415**
+- Latest version: **5.0.4** (action) / **17.7.0** (CLI tested)
+- Last release: **2026-12-18**
+- GitHub stars: **2,586**
 - Appears actively maintained.
 - Repository: <a href="https://github.com/googleapis/release-please" target="_blank" rel="noopener noreferrer">https://github.com/googleapis/release-please</a>
 

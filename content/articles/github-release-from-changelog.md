@@ -62,9 +62,9 @@ It is intentionally not a versioning or publishing tool.
 
 ## Maintenance Status
 
-- Latest version: **2.1.1**
-- Last release: **2020-02-18**
-- Tool status in this survey: **unmaintained**
+- Latest version: **3.0.0**
+- Last release: **2026-06-02**
+- Tool status in this survey: **unmaintained** (assigned before 3.0.0, which ended a gap of more than six years; not yet retested)
 - Repository: <a href="https://github.com/MoOx/github-release-from-changelog" target="_blank" rel="noopener noreferrer">https://github.com/MoOx/github-release-from-changelog</a>
 
 ## Verdict

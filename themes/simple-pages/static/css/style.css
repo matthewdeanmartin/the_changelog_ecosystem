@@ -375,6 +375,12 @@ tr:nth-child(even) td {
     font-size: 0.93rem;
 }
 
+.breadcrumbs {
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
 .article-date {
     font-size: 0.82rem;
     color: var(--muted);
@@ -635,16 +641,16 @@ tr:nth-child(even) td {
 /* ── Pygments syntax highlighting ───────────────────────────────────────────── */
 
 .highlight .hll { background-color: #ffffcc }
-.highlight .c   { color: #3D7B7B; font-style: italic }
+.highlight .c   { color: #2F6666; font-style: italic }
 .highlight .err { border: 1px solid #FF0000 }
 .highlight .k   { color: #008000; font-weight: bold }
 .highlight .o   { color: #666666 }
-.highlight .ch  { color: #3D7B7B; font-style: italic }
-.highlight .cm  { color: #3D7B7B; font-style: italic }
+.highlight .ch  { color: #2F6666; font-style: italic }
+.highlight .cm  { color: #2F6666; font-style: italic }
 .highlight .cp  { color: #9C6500 }
-.highlight .cpf { color: #3D7B7B; font-style: italic }
-.highlight .c1  { color: #3D7B7B; font-style: italic }
-.highlight .cs  { color: #3D7B7B; font-style: italic }
+.highlight .cpf { color: #2F6666; font-style: italic }
+.highlight .c1  { color: #2F6666; font-style: italic }
+.highlight .cs  { color: #2F6666; font-style: italic }
 .highlight .gd  { color: #A00000 }
 .highlight .ge  { font-style: italic }
 .highlight .ges { font-weight: bold; font-style: italic }

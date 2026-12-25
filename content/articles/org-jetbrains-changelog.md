@@ -66,7 +66,7 @@ For ordinary Java libraries that generate release notes from commits, `git-chang
 
 - Latest version: **2.5.0**
 - Last release: **2025-11-25**
-- GitHub stars: **297**
+- GitHub stars: **301**
 - Appears actively maintained.
 - Repository: <a href="https://github.com/JetBrains/gradle-changelog-plugin" target="_blank" rel="noopener noreferrer">https://github.com/JetBrains/gradle-changelog-plugin</a>
 

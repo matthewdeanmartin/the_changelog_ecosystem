@@ -75,9 +75,9 @@ It is too broad if all you need is a `CHANGELOG.md`; `git-chglog`, `git-cliff`, 
 
 ## Maintenance Status
 
-- Latest version: **2.16.0**
-- Last release: **2026-05-24**
-- GitHub stars: **15,830**
+- Latest version: **2.20.7**
+- Last release: **2026-12-22**
+- GitHub stars: **16,222**
 - Appears actively maintained.
 - Repository: <a href="https://github.com/goreleaser/goreleaser" target="_blank" rel="noopener noreferrer">https://github.com/goreleaser/goreleaser</a>
 

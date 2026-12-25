@@ -5,7 +5,7 @@ Ecosystem: Dotnet
 Tags: dotnet, dotnet-tool, release-notes, unmaintained, hands-on
 Tool_URL: https://www.nuget.org/packages/GitReleaseNotes/
 Tool_Version: 0.7.1
-Tool_Status: unmaintained
+Tool_Status: archived
 Experiment: examples/dotnet/gitreleasenotes/
 Summary: Legacy GitTools utility for generating release notes from GitHub/Jira/YouTrack; hands-on testing shows it no longer installs on any modern .NET SDK.
 
@@ -63,8 +63,8 @@ For new projects, `dotnet-releaser`, `versionize`, Release Drafter, or GitHub's 
 
 - Latest version: **0.7.1**
 - Last release: published circa 2015–2017 (site metadata shows the placeholder `1900-01-01`).
-- GitHub stars: **171**
-- No release in roughly 8–10 years; repository shows no recent commits and stale issues.
+- GitHub stars: **170**
+- **Repository is archived on GitHub.** No release in roughly 8–10 years; repository shows no recent commits and stale issues.
 - Repository: <a href="https://github.com/GitTools/GitReleaseNotes" target="_blank" rel="noopener noreferrer">https://github.com/GitTools/GitReleaseNotes</a>
 
 The metadata, combined with the install failure below, makes clear this should not be a default choice for new release workflows.

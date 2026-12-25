@@ -62,9 +62,9 @@ Compared with Towncrier, Scriv feels lighter and more direct. Compared with Reno
 
 ## Maintenance Status
 
-- Latest version: **1.8.0**
-- Last release: **2025-12-30**
-- GitHub stars: **304**
+- Latest version: **1.8.2**
+- Last release: **2026-11-15**
+- GitHub stars: **306**
 - Appears actively maintained.
 - Repository: <a href="https://github.com/nedbat/scriv" target="_blank" rel="noopener noreferrer">https://github.com/nedbat/scriv</a>
 

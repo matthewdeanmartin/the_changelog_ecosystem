@@ -9,7 +9,7 @@ Run any experiment with `make run` from its directory. Artifacts land in `out/`.
 |------|---------|---------|-----------------|
 | [towncrier](towncrier/) | 24.8.0 | ✅ Full success | **Reference implementation.** News-fragment workflow works end-to-end. `--draft` preview, `git rm` fragment consumption, and `--keep` all behave as documented. Copy this directory's shape for new tools. |
 | [keepachangelog](keepachangelog/) | 2.0.0 | ⚠️ Partial | `keepachangelog show Unreleased` crashes with `TypeError: 'NoneType'` when `[Unreleased]` is non-empty. The `release` command works. Primarily a parser/validator library; the CLI is thin. |
-| [keepachangelog-manager](keepachangelog-manager/) | 5.2.0 (fork) | ✅ Full success | Uses `--change-type added --message "..."` (not `--section`). `--override-version X.Y.Z --yes` for release. The non-fork (`keepachangelog-manager`) is unmaintained; always use the fork. |
+| [keepachangelog-manager](keepachangelog-manager/) | 6.13.0 (fork) | ✅ Full success | Uses `--change-type added --message "..."` (not `--section`). `--override-version X.Y.Z --yes` for release. The non-fork (`keepachangelog-manager`) is unmaintained; always use the fork. |
 | [scriv](scriv/) | 1.8.0 | ✅ Full success | Fragment tool with `scriv collect`. Config lives in `pyproject.toml` under `[tool.scriv]`. Must `mkdir -p changelog.d` between stages (git drops empty dirs). |
 | [reno](reno/) | 4.1.0 | ✅ Full success | YAML-fragment release-notes tool from OpenStack. Must commit before tagging — reno reads git history to attribute notes to releases. `reno report` generates RST by default; Markdown requires config. |
 
